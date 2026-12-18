@@ -31,6 +31,13 @@ ROUTES = [
     ("/401k-calculator", True),
     ("/compound-interest-calculator", True),
     ("/guides/irs-2026-brackets", False),
+    ("/guides/paycheck-deductions-explained-2026", True),
+    ("/guides/state-income-tax-comparison-2026", True),
+    ("/guides/high-yield-savings-vs-cd-2026", True),
+    ("/guides/emergency-fund-how-much-2026", True),
+    ("/guides/debt-avalanche-vs-snowball-guide", True),
+    ("/guides/credit-card-apr-minimum-payment-trap", True),
+    ("/guides/50-30-20-budget-rule-real-numbers", True),
     ("/about", False),
 ]
 

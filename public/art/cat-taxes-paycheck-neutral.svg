@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Paycheck and tax illustration: gross pay bars divided into withholding and take-home">
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1E293B" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="480" height="240" rx="18" fill="#0F172A"/>
+  <rect width="480" height="240" rx="18" fill="url(#g)" opacity="0.5"/>
+  <rect x="28" y="24" width="128" height="24" rx="12" fill="#064E3B"/>
+  <text x="44" y="40" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6EE7B7" letter-spacing="1.2">TAXES &amp; PAYCHECK</text>
+
+  <g>
+    <rect x="28" y="78" width="424" height="30" rx="6" fill="#10B981"/>
+    <rect x="320" y="78" width="70" height="30" fill="#64748B"/>
+    <rect x="390" y="78" width="62" height="30" rx="0" fill="#334155"/>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">
+    <text x="28" y="126" letter-spacing="1">TAKE-HOME</text>
+    <text x="322" y="126" letter-spacing="1">WITHHOLDING</text>
+    <text x="392" y="126" letter-spacing="1">FICA</text>
+  </g>
+
+  <g font-family="Inter, system-ui, sans-serif">
+    <rect x="28" y="150" width="200" height="62" rx="12" fill="#111C33" stroke="#1E293B"/>
+    <text x="46" y="176" font-size="10" fill="#94A3B8" letter-spacing="1">THE ORDER</text>
+    <text x="46" y="198" font-size="13" fill="#F8FAFC">Gross → pre-tax → tax</text>
+
+    <rect x="244" y="150" width="208" height="62" rx="12" fill="#111C33" stroke="#1E293B"/>
+    <text x="262" y="176" font-size="10" fill="#94A3B8" letter-spacing="1">FICA IS SEPARATE</text>
+    <text x="262" y="198" font-size="13" fill="#10B981">Two taxes, two ceilings</text>
+  </g>
+</svg>

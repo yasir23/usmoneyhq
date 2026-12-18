@@ -93,6 +93,14 @@ export function buildSitemap() {
       : [{ url: `${SITE_URL}/guides/health-fitness-guide`, lastModified: guideDate, changeFrequency: "monthly" as const, priority: 0.7 }]),
     { url: `${SITE_URL}/guides/rmd-guide`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/guides/take-home-pay-by-metro-2026`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.7 },
+    // 2026 flagship guide batch — engine-computed, .gov-cited, one SVG chart each.
+    { url: `${SITE_URL}/guides/paycheck-deductions-explained-2026`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/state-income-tax-comparison-2026`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/high-yield-savings-vs-cd-2026`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/emergency-fund-how-much-2026`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/debt-avalanche-vs-snowball-guide`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/credit-card-apr-minimum-payment-trap`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/guides/50-30-20-budget-rule-real-numbers`, lastModified: guideDate, changeFrequency: "monthly", priority: 0.8 },
     // Category hubs, derived from CATEGORIES so a hub cannot be published after its
     // tools have left scope. health-fitness is omitted on 2026-10-15: every one of
     // its tools is out of scope, so the hub only led to pages we are not offering.

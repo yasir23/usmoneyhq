@@ -48,6 +48,15 @@ const GUIDES = [
   // on a money site). It stays live and is noindexed, but it is not promoted from the
   // index — a link is a promotion even when the target is noindexed. See lib/topical.ts.
   { href: "/guides/shopify-vs-etsy-vs-wix-2026", title: "Shopify vs Etsy vs Wix (2026)", desc: "Startup costs, fees, and which platform pays off for a side hustle.", group: "Everyday money" },
+
+  // ── 2026 flagship batch (engine-computed, .gov-cited, one SVG chart each) ──
+  { href: "/guides/paycheck-deductions-explained-2026", title: "Paycheck Deductions Explained (2026)", desc: "Federal withholding, FICA and pre-tax 401(k) math on $65,000 and $120,000.", group: "Pay & tax" },
+  { href: "/guides/state-income-tax-comparison-2026", title: "State Income Tax Comparison (2026)", desc: "$100,000 take-home in the nine no-income-tax states vs California, New York and New Jersey.", group: "Pay & tax" },
+  { href: "/guides/high-yield-savings-vs-cd-2026", title: "High-Yield Savings vs CD vs Treasury Bills (2026)", desc: "The real one-year math on $25,000, plus the FDIC limit and 1099-INT tax rules.", group: "Where to keep cash" },
+  { href: "/guides/emergency-fund-how-much-2026", title: "How Much Emergency Fund? 3 vs 6 vs 9 Months", desc: "Sized by household and income stability, with a monthly runway worksheet.", group: "Where to keep cash" },
+  { href: "/guides/debt-avalanche-vs-snowball-guide", title: "Avalanche vs Snowball: $25,000 Payoff Math", desc: "Total interest, payoff order and what a $150 extra payment saves.", group: "Debt" },
+  { href: "/guides/credit-card-apr-minimum-payment-trap", title: "The Credit Card Minimum Payment Trap", desc: "24% APR daily-rate math on $5K, $10K and $20K balances.", group: "Debt" },
+  { href: "/guides/50-30-20-budget-rule-real-numbers", title: "50/30/20 Budget Rule With Real Numbers", desc: "$55K, $85K and $140K households, plus the high-cost-of-living adjustment.", group: "Everyday money" },
 ];
 
 /** What each group answers. A directory with no orientation is a list, not a guide. */

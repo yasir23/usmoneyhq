@@ -99,7 +99,7 @@ export const CONTENT_DATES = {
   /**
    * 2026-10-30: guides changed on 10-30 after the 10-12 take-home-pay page.
    */
-  guides: "2026-10-30",
+  guides: "2026-12-18",
   /**
    * Legal and policy pages: privacy, terms.
    * 2026-10-06: the privacy policy gained an explicit Google Analytics 4
