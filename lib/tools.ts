@@ -35,6 +35,10 @@ import {
   percentageCalc,
   compoundInterest,
   cdMaturity,
+  hysaCompare,
+  compareDebtStrategies,
+  EXAMPLE_DEBTS,
+  rothVs401k,
   overtimePay,
   overtimeDeduction,
   marginalRate,
@@ -3500,6 +3504,125 @@ export const TOOLS: ToolDef[] = [
     ],
     related: ["401k-calculator", "retirement-calculator", "compound-interest-calculator"],
   },
+
+  {
+    slug: "high-yield-savings-calculator",
+    title: "High-Yield Savings Calculator 2026 — HYSA vs National Average APY | US Money HQ",
+    shortTitle: "High-Yield Savings",
+    description: "Compare a high-yield savings account against the national average APY. Year-by-year growth, extra interest earned, and how monthly contributions compound.",
+    h1: "High-Yield Savings Calculator",
+    sub: "Compare high-yield savings growth with the national-average bank rate, year by year.",
+    fields: [
+      { key: "initial", label: "Initial deposit (USD)", type: "number", default: 10000, min: 0, step: 500, inputMode: "numeric" },
+      { key: "monthly", label: "Monthly contribution (USD)", type: "number", default: 300, min: 0, step: 50, inputMode: "numeric" },
+      { key: "apy", label: "High-yield APY (%)", type: "number", default: 4.5, min: 0, step: 0.05, inputMode: "decimal" },
+      { key: "avgApy", label: "National average APY (%)", type: "number", default: 0.45, min: 0, step: 0.05, inputMode: "decimal" },
+      { key: "years", label: "Term (years)", type: "select", default: 5, options: [
+          { value: 1, label: "1 year" },
+          { value: 3, label: "3 years" },
+          { value: 5, label: "5 years" },
+          { value: 10, label: "10 years" },
+          { value: 20, label: "20 years" },
+          { value: 30, label: "30 years" },
+        ] },
+    ],
+    compute: (v) => {
+      const y = Number(v.years) || 5;
+      const r = hysaCompare(Number(v.initial) || 0, Number(v.monthly) || 0, Number(v.apy) || 0, Number(v.avgApy) || 0, y);
+      return [
+        moneyRow("HYSA balance", r.hysaBalance, true),
+        moneyRow("National-average bank balance", r.bankBalance),
+        moneyRow("Extra interest earned with HYSA", r.extraInterest, true),
+        moneyRow("Total contributions", r.contributed),
+        moneyRow("HYSA interest", r.hysaInterest),
+        moneyRow("Bank interest", r.bankInterest),
+      ];
+    },
+    note: "APY already includes the effect of compounding, so the quoted APY - not the compounding frequency - is the number to compare. Contributions are added at month end; the rate is held constant. FDIC insurance covers up to $250,000 per depositor, per insured bank, per ownership category.",
+    faq: [
+      { q: "Should I compare APY or interest rate?", a: "APY. It is the effective annual yield after compounding, which is why regulators require banks to quote it. A 4.50% APY account beats a 4.40% APY account whatever the compounding frequency." },
+      { q: "Is HYSA interest taxable?", a: "Yes. Interest is ordinary income and the bank reports it on Form 1099-INT once it exceeds $10 for the year (irs.gov). There is no early-withdrawal penalty, unlike a CD." },
+      { q: "Is a high-yield savings account FDIC insured?", a: "Accounts at an FDIC-insured bank are covered up to $250,000 per depositor, per bank, per ownership category (fdic.gov). Verify the bank is FDIC insured before you deposit." },
+      { q: "Why is the national average only about 0.45%?", a: "The published national average blends large branch networks paying close to zero with online accounts paying much more. What you are actually offered depends on the specific bank." },
+      { q: "Does the compounding frequency change the result?", a: "Not when you compare APY. If two accounts quote the same APY, daily and monthly compounding produce the same annual return." },
+    ],
+    related: ["cd-calculator", "compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
+  },
+  {
+    slug: "debt-avalanche-vs-snowball",
+    title: "Debt Avalanche vs Snowball Calculator 2026 — Interest Saved | US Money HQ",
+    shortTitle: "Avalanche vs Snowball",
+    description: "Compare the debt avalanche and debt snowball methods side by side: total interest paid, months to payoff, and the first debt cleared.",
+    h1: "Debt Avalanche vs Snowball Calculator",
+    sub: "Run the same debts through both payoff strategies and see the exact difference.",
+    fields: [
+      { key: "extra", label: "Extra monthly payment (USD)", type: "number", default: 200, min: 0, step: 25, inputMode: "numeric" },
+    ],
+    compute: (v) => {
+      const extra = Number(v.extra) || 0;
+      const c = compareDebtStrategies(EXAMPLE_DEBTS, extra);
+      const row = (label: string, value: string, highlight = false) => ({ label, value, highlight });
+      return [
+        row("Avalanche - total interest", money(c.avalanche.totalInterest), true),
+        row("Avalanche - months to payoff", `${c.avalanche.months} months`),
+        row("Snowball - total interest", money(c.snowball.totalInterest), true),
+        row("Snowball - months to payoff", `${c.snowball.months} months`),
+        row("Interest saved with avalanche", money(c.interestSaved), true),
+        row("Debt cleared first", c.avalanche.firstCleared ? `${c.avalanche.firstCleared.name} (month ${c.avalanche.firstCleared.month})` : "-"),
+      ];
+    },
+    note: "Uses a three-debt example: $6,000 credit card at 24.99% APR ($150 minimum), $12,000 personal loan at 11.5% ($300 minimum), $18,000 auto loan at 6.9% ($420 minimum). Interest accrues monthly at APR/12; every active debt gets its minimum; the extra goes to the highest-APR debt (avalanche) or the lowest balance (snowball). Edit the debts in the table below to run your own numbers.",
+    faq: [
+      { q: "What is the difference between avalanche and snowball?", a: "Both pay minimums on every debt and throw all spare money at one target. Avalanche targets the highest interest rate; snowball targets the smallest balance. Avalanche costs less interest; snowball clears the first debt sooner." },
+      { q: "Which method saves more money?", a: "Avalanche, whenever the highest-rate debt is not also the smallest. The calculator shows the exact dollar gap for your balances and rates." },
+      { q: "Is snowball ever the better choice?", a: "It can be, for motivation. Clearing a debt quickly gives some people the momentum to keep going. That is a behavioral judgment; the interest cost is measurable and usually modest on small balances." },
+      { q: "Where can I get help with debt?", a: "The Consumer Financial Protection Bureau (consumerfinance.gov) publishes debt-repayment and credit-counseling resources for US households, including what to ask a credit counselor." },
+      { q: "Do I need to pay the minimums?", a: "Yes. Missing a minimum payment triggers late fees and can raise the APR on that card. Both strategies assume every minimum is paid first." },
+    ],
+    related: ["debt-payoff-calculator", "debt-snowball-calculator", "credit-card-payoff-calculator", "dti-calculator"],
+  },
+  {
+    slug: "roth-ira-vs-401k-calculator",
+    title: "Roth IRA vs 401(k) Calculator 2026 — After-Tax Comparison | US Money HQ",
+    shortTitle: "Roth vs 401(k)",
+    description: "Compare a Roth IRA with a traditional 401(k) after tax: employer match, upfront tax break, and after-tax retirement balances.",
+    h1: "Roth IRA vs 401(k) Calculator",
+    sub: "Project your after-tax retirement wealth under each account type.",
+    fields: [
+      { key: "age", label: "Current age", type: "number", default: 30, min: 18, max: 75, step: 1, inputMode: "numeric" },
+      { key: "retireAge", label: "Retirement age", type: "number", default: 65, min: 30, max: 85, step: 1, inputMode: "numeric" },
+      { key: "contrib", label: "Annual contribution (USD)", type: "number", default: 7500, min: 0, step: 500, inputMode: "numeric" },
+      { key: "matchPct", label: "Employer 401(k) match (% of your contribution)", type: "number", default: 50, min: 0, max: 200, step: 5, inputMode: "numeric" },
+      { key: "curRate", label: "Current marginal federal tax rate (%)", type: "number", default: 22, min: 0, max: 45, step: 1, inputMode: "numeric" },
+      { key: "retRate", label: "Expected retirement tax rate (%)", type: "number", default: 22, min: 0, max: 45, step: 1, inputMode: "numeric" },
+      { key: "retPct", label: "Expected annual return (%)", type: "number", default: 7, min: 0, max: 15, step: 0.5, inputMode: "decimal" },
+    ],
+    compute: (v) => {
+      const r = rothVs401k(
+        Number(v.age) || 30, Number(v.retireAge) || 65, Number(v.contrib) || 0,
+        Number(v.matchPct) || 0, Number(v.curRate) || 0, Number(v.retRate) || 0, Number(v.retPct) || 0
+      );
+      return [
+        moneyRow("Roth IRA - after-tax value", r.rothAfterTax, true),
+        moneyRow("Traditional 401(k) - after-tax value", r.tradAfterTax, true),
+        moneyRow("401(k) balance before tax", r.tradBalance),
+        moneyRow("Employer match (total)", r.employerMatchTotal),
+        moneyRow("Upfront tax break (per year)", r.upfrontTaxBreakYear),
+        moneyRow("Total upfront tax break", r.upfrontTaxBreakTotal),
+        { label: "Net winner (after-tax)", value: r.winner === "Tie" ? "Tie" : `${r.winner} by ${money(r.difference)}`, highlight: true },
+      ];
+    },
+    note: "The 401(k) includes an employer match equal to the stated percentage of the employee contribution. Contributions are added at year end and grow at the expected return. Retirement withdrawals from the traditional account are taxed at the expected retirement rate; Roth withdrawals are tax-free. 2026 IRS limits: $24,500 employee 401(k) deferral and $7,500 IRA contribution, plus catch-up for age 50+ (irs.gov).",
+    faq: [
+      { q: "What are the 2026 IRA and 401(k) limits?", a: "For 2026 the IRS allows $24,500 in employee 401(k) deferrals and $7,500 in IRA contributions, with catch-up contributions for those 50 and older (irs.gov)." },
+      { q: "Does employer match make the 401(k) better?", a: "Often yes, because a match is compensation you only receive by contributing. Run the numbers: the match is included in the 401(k) total here." },
+      { q: "When does the Roth IRA phase-out apply?", a: "Roth IRA eligibility phases out at higher incomes. The IRS publication on Roth IRAs (irs.gov) lists the current thresholds; above them you can still contribute to a traditional IRA and convert." },
+      { q: "Is a 401(k) contribution taxed today?", a: "Traditional 401(k) contributions reduce current taxable income - that is the upfront tax break shown. Roth IRA contributions are made with after-tax dollars and are not taxed at withdrawal." },
+      { q: "What does expected retirement tax rate mean?", a: "It is the marginal rate you expect on withdrawals from a traditional account. If your income will be lower in retirement, the rate may be lower than today's." },
+    ],
+    related: ["401k-calculator", "401k-contribution-calculator", "retirement-calculator", "rmd-calculator"],
+  },
+
 ];
 
 // Planned tools — render automatically via pages/[tool].js once added to TOOLS.

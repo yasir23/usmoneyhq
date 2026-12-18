@@ -5071,4 +5071,159 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
     ],
   },
+
+
+  "high-yield-savings-calculator": {
+    intro:
+      "A high-yield savings account is a checking-account-adjacent deposit account that pays far more than the national average. The gap is not a rounding difference: on $10,000 plus $300 a month it is thousands of dollars over five years. This page shows where that money comes from and what the calculator assumes.",
+    mechanics: [
+      {
+        title: "APY is the only number you should compare",
+        body: "An annual percentage yield (APY) folds compounding into one figure, and US deposit institutions are required to quote it. That matters because a nominal rate of 4.40% compounded monthly and a 4.50% APY account are not the same. When you compare two APYs, you are comparing the effective annual return, which is what a balance actually earns over a year. This calculator converts the APY into a monthly rate, (1 + APY)^(1/12) - 1, then applies it twelve times a year.",
+      },
+      {
+        title: "How the balance grows",
+        body: "Each month the balance is multiplied by one plus the monthly rate and the contribution is added. Contributions go in at month end, so a deposit in month 1 has eleven months of compounding by the end of year 1 and the last deposit has none until the next year. That ordering matters for the yearly table: the total contributed is the opening deposit plus every monthly deposit, and the interest is whatever the balance exceeds that total by.",
+      },
+      {
+        title: "Why the gap compounds",
+        body: "At 4.50% APY the first year's interest on $10,000 is about $450. At the 0.45% national average it is about $45. Year one is a $405 difference. But the 4.50% account also pays interest on that interest - and on every contribution - in every later year. Over five years with $300 a month the extra interest reaches about $4,132, and over ten years about $13,400. The rate gap does not just persist; it widens.",
+      },
+      {
+        title: "Safety, taxes and limits",
+        body: "Deposits at an FDIC-insured bank are covered up to $250,000 per depositor, per bank, per ownership category (fdic.gov). Above that, a second bank or joint ownership can extend coverage. Interest is taxable as ordinary income and banks report it on Form 1099-INT once it exceeds $10 for the year (irs.gov) - a savings account has no tax shelter and no early-withdrawal penalty, unlike a CD.",
+      },
+    ],
+    example: {
+      title: "Worked example: $10,000 plus $300 a month for 10 years",
+      setup:
+        "Opening deposit $10,000, monthly contribution $300 (so $3,600 added per year), term 10 years, high-yield APY 4.50% and national-average APY 0.45%. The monthly rate on the 4.50% APY is (1.045)^(1/12) - 1 = 0.3675%.",
+      rows: [
+        { label: "Total contributed (10,000 + 120 x 300)", value: "$46,000" },
+        { label: "HYSA balance at 4.50% APY", value: "$60,672", note: "interest $14,672" },
+        { label: "National-average balance at 0.45% APY", value: "$47,273", note: "interest $1,273" },
+        { label: "Extra interest from the HYSA", value: "$13,400" },
+        { label: "HYSA balance at 5 years (same inputs)", value: "$32,559", note: "vs $28,427 at the average" },
+      ],
+      conclusion:
+        "Same deposits, same ten years. The APY difference alone puts roughly $13,400 more in the high-yield account. Nothing about the savings habit changed; only the rate did.",
+    },
+    mistakes: [
+      {
+        title: "Comparing a nominal interest rate to an APY",
+        body: "A headline rate with monthly compounding produces a higher effective yield than the same number with annual compounding. Only APY is defined to include compounding; mixing the two makes two accounts look closer than they are.",
+      },
+      {
+        title: "Assuming the high rate is locked in",
+        body: "Most high-yield savings accounts pay a variable APY that moves with the Federal Reserve policy rate. The calculator holds the rate constant for the whole term. A fixed rate requires a CD, which pays less and locks your money for a term.",
+      },
+      {
+        title: "Ignoring the FDIC limit when balances grow",
+        body: "At $250,000 per depositor, per bank, per ownership category, a long-growing balance can cross the cap. The excess is not insured at that bank - a joint account or a second institution restores coverage (fdic.gov).",
+      },
+    ],
+  },
+
+  "debt-avalanche-vs-snowball": {
+    intro:
+      "Avalanche and snowball pay the same bills in a different order. Both pay the minimum on every debt and put all spare money on one target. The difference is which target: the highest interest rate (avalanche) or the smallest balance (snowball). On a real three-debt list the interest gap is measurable to the dollar, and the first-cleared date can differ by months.",
+    mechanics: [
+      {
+        title: "What both methods share",
+        body: "Every active debt gets its minimum payment first. Whatever is left - the extra payment plus the minimums freed when a debt is paid off - goes to the single target debt. That freed-minimum effect is why the second half of either plan accelerates: every cleared account adds its minimum to the attack on the next one.",
+      },
+      {
+        title: "How the avalanche picks its target",
+        body: "Avalanche always points the extra at the debt with the highest interest rate. Since interest accrues on the remaining balance at APR/12 each month, the highest-rate balance is the most expensive one to leave outstanding. Clearing it first removes the largest monthly interest charge, which is why avalanche minimises total interest for any fixed payment.",
+      },
+      {
+        title: "How the snowball picks its target",
+        body: "Snowball always points the extra at the smallest balance, regardless of its rate. The balance clears sooner in calendar terms, which produces the first win earlier. The cost is that a larger balance at a higher rate sits untouched in the meantime and keeps accruing interest at its APR.",
+      },
+      {
+        title: "The trade-off is behavioural, not arithmetic",
+        body: "The interest cost of snowball is arithmetic and the calculator shows it exactly. Whether the earlier win is worth that cost is a behavioural question - for some people an early cleared account is what keeps them paying. That is a real factor; it is simply not the one this page can measure.",
+      },
+    ],
+    example: {
+      title: "Worked example: three debts, $200 extra per month",
+      setup:
+        "Credit card $6,000 at 24.99% APR with a $150 minimum; personal loan $12,000 at 11.5% APR with a $300 minimum; auto loan $18,000 at 6.9% APR with a $420 minimum. Total minimums $870, plus $200 extra each month. Interest is charged monthly at APR/12.",
+      rows: [
+        { label: "Avalanche - total interest", value: "$6,869", note: "paid off in 46 months" },
+        { label: "Snowball - total interest", value: "$6,869", note: "paid off in 46 months" },
+        { label: "Interest saved with avalanche", value: "$0" },
+        { label: "First debt cleared (both methods)", value: "Credit card at month 22" },
+        { label: "Avalanche payoff order", value: "Credit card (m22) -> Personal loan (m38) -> Auto loan (m46)" },
+      ],
+      conclusion:
+        "On these balances the credit card is both the highest-rate and the smallest debt, so both methods clear it first. Avalanche still finishes with about $0 less interest because it attacks the personal loan next instead of the larger auto loan.",
+    },
+    mistakes: [
+      {
+        title: "Counting the minimum payment as the plan",
+        body: "Paying only minimums on every account is neither strategy. The payoff acceleration comes entirely from the extra payment being concentrated on one debt instead of spread across all of them.",
+      },
+      {
+        title: "Forgetting interest accrues before the payment lands",
+        body: "Each month the balance first grows by APR/12 of the balance and then the payment reduces it. Skipping the accrual step understates the term and the total interest, especially at credit-card APRs.",
+      },
+      {
+        title: "Ignoring a minimum that exceeds the monthly interest",
+        body: "If a card's minimum payment is below the monthly interest, the balance grows forever. The simulation caps at 600 months; a plan that does not converge needs a larger minimum or a smaller balance first.",
+      },
+    ],
+  },
+
+  "roth-ira-vs-401k-calculator": {
+    intro:
+      "A Roth IRA and a traditional 401(k) differ in where the tax hits. The 401(k) takes pre-tax money, so the tax break comes now and withdrawals are taxed later - and it usually comes with an employer match. The Roth IRA uses after-tax money and withdrawals are tax-free. This calculator projects both to retirement and shows the after-tax difference.",
+    mechanics: [
+      {
+        title: "The 2026 contribution limits",
+        body: "For 2026 the IRS allows up to $24,500 in employee 401(k) elective deferrals and $7,500 in IRA contributions, with catch-up contributions for investors aged 50 and older (irs.gov). The limit is per person, per year; the employer match is separate and does not count against your deferral limit.",
+      },
+      {
+        title: "How the employer match changes the comparison",
+        body: "A match is an extra contribution, and the calculator adds it to the 401(k) balance only. With a 50% match on a $7,500 contribution, the 401(k) receives $11,250 a year while the Roth IRA receives $7,500 - a gap that compounds. The first dollar to capture is almost always the matched contribution, because it is free money you only get by contributing.",
+      },
+      {
+        title: "Pre-tax now versus tax-free later",
+        body: "The traditional route reports current contributions as a break worth the marginal rate times the contribution. That break is shown per year and over the whole term. The Roth route has no break today, but at retirement the balance is not reduced by tax at all - the 401(k) after-tax line multiplies the final balance by (1 - expected retirement rate).",
+      },
+      {
+        title: "Who the answer depends on",
+        body: "The comparison hinges on the current marginal rate against the expected retirement rate, the employer match, and the years of compounding. Lower expected retirement rate favors traditional; higher expected retirement rate favors Roth. The calculator lets both rates move independently.",
+      },
+    ],
+    example: {
+      title: "Worked example: age 30 to 65, $7,500 a year, 7% return",
+      setup:
+        "Current age 30, retirement age 65 (35 years), $7,500 annual contribution, 50% employer match, 22% current marginal rate, 22% expected retirement rate, 7% annual return. Contributions are added at year end.",
+      rows: [
+        { label: "Roth IRA after-tax value at 65", value: "$1,036,777", note: "tax-free" },
+        { label: "Traditional 401(k) balance before tax", value: "$1,555,165" },
+        { label: "Traditional 401(k) after-tax value", value: "$1,213,029", note: "taxed at 22%" },
+        { label: "Employer match (total)", value: "$131,250" },
+        { label: "Upfront tax break per year", value: "$1,650", note: "22% of $7,500" },
+        { label: "Net winner (after-tax)", value: "Traditional 401(k) by $176,252" },
+      ],
+      conclusion:
+        "At equal 22% rates the employer match is what separates them: the 401(k) ends with the larger after-tax balance because the match adds 131,250 in contributions. If the expected retirement rate were lower than 22%, the 401(k) advantage would widen; if higher, it narrows.",
+    },
+    mistakes: [
+      {
+        title: "Comparing balances before tax",
+        body: "A traditional 401(k) balance is pre-tax money. Comparing the Roth balance against the raw 401(k) balance makes the 401(k) look better than the after-tax comparison shows. The after-tax line is the apples-to-apples number.",
+      },
+      {
+        title: "Forgetting employer match in the comparison",
+        body: "A 401(k) comparison that ignores matching contributions understates the 401(k) by a large margin. The calculator adds the match to the 401(k) only, matching how it works in practice.",
+      },
+      {
+        title: "Assuming Roth eligibility is unlimited",
+        body: "Roth IRA contributions phase out at higher incomes (irs.gov). Above the range, an after-tax contribution to a traditional IRA and a conversion later is one path; a direct Roth contribution is not available.",
+      },
+    ],
+  },
 };

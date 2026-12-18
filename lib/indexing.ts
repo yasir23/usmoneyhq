@@ -98,4 +98,7 @@ export const INDEXED_TOOL_SLUGS: readonly string[] = [
   "rmd-calculator",
   "take-home-pay-calculator",
   "personal-loan-calculator",
+  "high-yield-savings-calculator",
+  "debt-avalanche-vs-snowball",
+  "roth-ira-vs-401k-calculator",
 ];

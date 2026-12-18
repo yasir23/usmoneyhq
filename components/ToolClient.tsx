@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { ToolDef } from "../lib/tools";
+import CalcChart from "./CalcChart";
 
 /**
  * Fire a one-per-pageview "calc_complete" event.
@@ -104,6 +105,8 @@ export default function ToolClient({ tool, initialValues, showFaq = true, showRe
           {tool.note && <p className="note">{tool.note}</p>}
         </div>
       </div>
+
+      <CalcChart slug={tool.slug} values={values} />
 
       <div className="seo">
         {showFaq && tool.faq.length > 0 && (

@@ -114,6 +114,10 @@ import {
   mileageReimbursement,
   retirementAge,
   breakEven,
+  hysaCompare,
+  compareDebtStrategies,
+  EXAMPLE_DEBTS,
+  rothVs401k,
 } from "./calc.ts";
 // The state data layer. Imported so the consistency guard below can compare what
 // the PAGE claims about a state against what the CALCULATOR charges for it.
@@ -1236,4 +1240,31 @@ console.log("ALL YEAR-BY-YEAR AMORTIZATION TESTS PASS");
   assert.strictEqual(Math.ceil(27 / 0.6), 45, "a cubic yard is 45 x 80 lb bags");
 
   console.log("ALL OVERTIME / CREDIT-CARD / CONCRETE CONTENT TESTS PASS");
+
+
+  // --- HYSA vs national average: month-end contributions, APY effective ---
+  const hy = hysaCompare(10000, 300, 4.5, 0.45, 5);
+  assert.ok(hy.hysaBalance > hy.bankBalance, "HYSA must beat the 0.45% average");
+  assert.ok(hy.extraInterest > 0, "extra interest must be positive");
+  assert.strictEqual(hy.contributed, 28000, "10,000 + 60*300 = 28,000 contributed");
+  assert.strictEqual(hy.hysaBalance, Math.round((hy.contributed + hy.hysaInterest) * 100) / 100, "balance = contributions + interest");
+  assert.ok(hy.hysaSeries.length === 6, "one series point per year plus year 0");
+
+  // --- Avalanche vs snowball: avalanche never costs more interest ---
+  const dc = compareDebtStrategies(EXAMPLE_DEBTS, 200);
+  assert.ok(dc.avalanche.totalInterest <= dc.snowball.totalInterest, "avalanche must not cost more interest than snowball");
+  assert.ok(dc.avalanche.months > 0 && dc.avalanche.months <= 600, "payoff within loop cap");
+  assert.strictEqual(dc.snowball.order[0].name, "Credit card", "snowball clears the smallest balance first");
+  assert.strictEqual(dc.avalanche.order[0].name, "Credit card", "credit card has the highest APR too");
+  assert.ok(dc.avalanche.totalPaid > 0, "total paid is positive");
+
+  // --- Roth vs 401k: employer match enters the 401(k) balance ---
+  const rv = rothVs401k(30, 65, 7500, 50, 22, 22, 7);
+  assert.ok(rv.tradBalance > rv.rothBalance, "401k includes the employer match");
+  assert.ok(rv.rothAfterTax > 0 && rv.tradAfterTax > 0, "both after-tax values positive");
+  assert.strictEqual(rv.years, 35, "35 years to retirement");
+  assert.ok(rv.employerMatchTotal === 131250, "50% of 7,500 x 35 years = 131,250");
+  assert.strictEqual(rv.winner, rv.rothAfterTax > rv.tradAfterTax ? "Roth IRA" : "Traditional 401(k)");
+
+  console.log("HYSA / DEBT AVALANCHE / ROTH-401K TESTS PASS");
 }

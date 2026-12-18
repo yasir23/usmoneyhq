@@ -1,10 +1,10 @@
 # llms.txt — agent discovery file (WebMCP/llms.txt standard).
 # Lets AI agents (Claude, ChatGPT, browsing agents) discover and use
-# US Money HQ's 105 calculators natively.
+# US Money HQ's 108 calculators natively.
 # More: https://llmstxt.org
 # US Money HQ
 > US Money HQ — free US financial calculators, state-by-state tax math, and scenario tools.
-> 32 calculators offered for indexing, 56 indexable pages total. Authoritative list: https://usmoneyhq.com/sitemap.xml. All free, no signup.
+> 35 calculators offered for indexing, 59 indexable pages total. Authoritative list: https://usmoneyhq.com/sitemap.xml. All free, no signup.
 
 # ── COUNT DISCIPLINE ────────────────────────────────────────────────────────
 # Every count above is DERIVED, never remembered. scripts/sync_llms_txt.py
@@ -17,8 +17,8 @@
 # retired count in prose: the heartbeat's extractor matched this comment's
 # quotation instead of the header, and reported drift on a corrected file.
 #
-# Composition: 32 in-scope calculator roots + 7 guides
-# + 3 category hubs + 14 site/trust pages = 56.
+# Composition: 35 in-scope calculator roots + 7 guides
+# + 3 category hubs + 14 site/trust pages = 59.
 # The other 73 tools are live but out of topical scope (see lib/topical.ts):
 # a money site that also ranks for "how much topsoil do I need" is what an
 # ad reviewer reads as a programmatic aggregator.
@@ -29,6 +29,7 @@
 - 529 Calculator: https://usmoneyhq.com/529-calculator
 - Amortization Schedule Calculator: https://usmoneyhq.com/amortization-schedule-calculator
 - Auto Loan Calculator: https://usmoneyhq.com/auto-loan-calculator
+- Avalanche vs Snowball: https://usmoneyhq.com/debt-avalanche-vs-snowball
 - Budget Calculator: https://usmoneyhq.com/budget-calculator
 - Capital Gains Tax Calculator: https://usmoneyhq.com/capital-gains-calculator
 - CD Calculator: https://usmoneyhq.com/cd-calculator
@@ -39,6 +40,7 @@
 - Debt Snowball Calculator: https://usmoneyhq.com/debt-snowball-calculator
 - DTI Ratio Calculator: https://usmoneyhq.com/dti-calculator
 - Emergency Fund Calculator: https://usmoneyhq.com/emergency-fund-calculator
+- High-Yield Savings: https://usmoneyhq.com/high-yield-savings-calculator
 - Home Affordability Calculator: https://usmoneyhq.com/home-affordability-calculator
 - Inflation Calculator: https://usmoneyhq.com/inflation-calculator
 - Loan Calculator: https://usmoneyhq.com/loan-calculator
@@ -49,6 +51,7 @@
 - Property Tax Calculator: https://usmoneyhq.com/property-tax-calculator
 - Retirement Calculator: https://usmoneyhq.com/retirement-calculator
 - RMD Calculator: https://usmoneyhq.com/rmd-calculator
+- Roth vs 401(k): https://usmoneyhq.com/roth-ira-vs-401k-calculator
 - Salary After Tax Calculator: https://usmoneyhq.com/salary-after-tax-calculator
 - Savings Bonds Calculator: https://usmoneyhq.com/savings-bonds-calculator
 - Savings Goal Calculator: https://usmoneyhq.com/savings-goal-calculator

@@ -1478,3 +1478,152 @@ export function breakEven(fixedCosts: number, pricePerUnit: number, variableCost
   const units = Math.ceil(fixedCosts / contribution);
   return { units, contributionPerUnit: round2(contribution), revenueAtBreakEven: round2(units * pricePerUnit) };
 }
+
+/** HYSA vs national-average bank: APY is the effective annual yield. Monthly
+ *  contributions are added at month end; the monthly rate is (1+APY)^(1/12)-1. */
+export function hysaCompare(initial: number, monthly: number, apy: number, avgApy: number, years: number) {
+  const months = Math.max(1, Math.round(years * 12));
+  const run = (ratePct: number) => {
+    const rm = Math.pow(1 + Math.max(0, ratePct) / 100, 1 / 12) - 1;
+    let bal = Math.max(0, initial);
+    let contributed = Math.max(0, initial);
+    const series: number[] = [bal];
+    for (let m = 1; m <= months; m++) {
+      bal = bal * (1 + rm) + Math.max(0, monthly);
+      contributed += Math.max(0, monthly);
+      if (m % 12 === 0) series.push(bal);
+    }
+    return { balance: bal, contributed, interest: bal - contributed, series };
+  };
+  const hi = run(apy);
+  const bank = run(avgApy);
+  return {
+    hysaBalance: round2(hi.balance),
+    bankBalance: round2(bank.balance),
+    extraInterest: round2(hi.interest - bank.interest),
+    hysaInterest: round2(hi.interest),
+    bankInterest: round2(bank.interest),
+    contributed: round2(hi.contributed),
+    hysaSeries: hi.series.map(round2),
+    bankSeries: bank.series.map(round2),
+  };
+}
+
+export type DebtItem = { name: string; balance: number; apr: number; min: number };
+
+/** Default three-debt US example used by /debt-avalanche-vs-snowball. */
+export const EXAMPLE_DEBTS: DebtItem[] = [
+  { name: "Credit card", balance: 6000, apr: 24.99, min: 150 },
+  { name: "Personal loan", balance: 12000, apr: 11.5, min: 300 },
+  { name: "Auto loan", balance: 18000, apr: 6.9, min: 420 },
+];
+
+/** Month-by-month payoff simulation. Every dollar of `extra` goes to the
+ *  target debt (highest APR = avalanche, lowest balance = snowball). */
+export function simulateDebts(debts: DebtItem[], extra: number, strategy: "avalanche" | "snowball") {
+  const list = debts.map((d) => ({ ...d }));
+  let months = 0;
+  let totalInterest = 0;
+  let totalPaid = 0;
+  const order: { name: string; month: number }[] = [];
+  const series: number[] = [round2(list.reduce((s, d) => s + Math.max(0, d.balance), 0))];
+  let firstCleared: { name: string; month: number } | null = null;
+
+  while (list.some((d) => d.balance > 0.005) && months < 600) {
+    months++;
+    for (const d of list) {
+      if (d.balance <= 0) continue;
+      const i = d.balance * (Math.max(0, d.apr) / 100) / 12;
+      d.balance += i;
+      totalInterest += i;
+    }
+    let pool = Math.max(0, extra);
+    for (const d of list) {
+      if (d.balance <= 0) continue;
+      const pay = Math.min(d.balance, Math.max(0, d.min));
+      d.balance -= pay;
+      totalPaid += pay;
+      if (pay < d.min) pool += d.min - pay;
+    }
+    let target: DebtItem | null = null;
+    for (const d of list) {
+      if (d.balance <= 0) continue;
+      if (!target) target = d;
+      else if (strategy === "avalanche" ? d.apr > target.apr : d.balance < target.balance) target = d;
+    }
+    if (target) {
+      const pay = Math.min(target.balance, pool);
+      target.balance -= pay;
+      totalPaid += pay;
+    }
+    for (const d of list) {
+      if (d.balance <= 0 && !order.some((o) => o.name === d.name)) {
+        order.push({ name: d.name, month: months });
+        if (!firstCleared) firstCleared = { name: d.name, month: months };
+      }
+    }
+    series.push(round2(list.reduce((s, d) => s + Math.max(0, d.balance), 0)));
+  }
+  return {
+    months,
+    totalInterest: round2(totalInterest),
+    totalPaid: round2(totalPaid),
+    order,
+    firstCleared,
+    series,
+  };
+}
+
+/** Avalanche vs snowball side-by-side on the same debt list. */
+export function compareDebtStrategies(debts: DebtItem[], extra: number) {
+  const avalanche = simulateDebts(debts, extra, "avalanche");
+  const snowball = simulateDebts(debts, extra, "snowball");
+  return {
+    avalanche,
+    snowball,
+    interestSaved: round2(snowball.totalInterest - avalanche.totalInterest),
+    monthsSaved: snowball.months - avalanche.months,
+    winner: avalanche.totalInterest <= snowball.totalInterest ? "avalanche" : "snowball",
+  };
+}
+
+/** Roth IRA vs Traditional 401(k) after-tax projection. Annual contributions
+ *  are added at year end; the 401(k) adds an employer match equal to
+ *  matchPct% of the employee contribution. Retirement withdrawals are taxed
+ *  at the expected retirement marginal rate. */
+export function rothVs401k(
+  age: number, retireAge: number, annualContrib: number, matchPct: number,
+  curRate: number, retRate: number, retPct: number
+) {
+  const years = Math.max(0, Math.round(retireAge - age));
+  const r = Math.max(0, retPct) / 100;
+  const growth = (annual: number) => {
+    let b = 0;
+    const series: number[] = [0];
+    for (let y = 1; y <= years; y++) {
+      b = b * (1 + r) + annual;
+      series.push(round2(b));
+    }
+    return { bal: b, series };
+  };
+  const match = Math.max(0, annualContrib) * (Math.max(0, matchPct) / 100);
+  const roth = growth(Math.max(0, annualContrib));
+  const trad = growth(Math.max(0, annualContrib) + match);
+  const rothAfterTax = roth.bal;
+  const tradAfterTax = trad.bal * (1 - Math.max(0, retRate) / 100);
+  const upfrontTaxBreakYear = Math.max(0, annualContrib) * (Math.max(0, curRate) / 100);
+  return {
+    years,
+    rothBalance: round2(roth.bal),
+    rothAfterTax: round2(rothAfterTax),
+    tradBalance: round2(trad.bal),
+    tradAfterTax: round2(tradAfterTax),
+    employerMatchTotal: round2(match * years),
+    upfrontTaxBreakYear: round2(upfrontTaxBreakYear),
+    upfrontTaxBreakTotal: round2(upfrontTaxBreakYear * years),
+    rothSeries: roth.series,
+    tradAfterTaxSeries: trad.series.map((x) => round2(x * (1 - Math.max(0, retRate) / 100))),
+    winner: rothAfterTax > tradAfterTax ? "Roth IRA" : tradAfterTax > rothAfterTax ? "Traditional 401(k)" : "Tie",
+    difference: round2(Math.abs(rothAfterTax - tradAfterTax)),
+  };
+}
