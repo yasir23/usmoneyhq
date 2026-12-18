@@ -57,6 +57,14 @@ const GUIDES = [
   { href: "/guides/debt-avalanche-vs-snowball-guide", title: "Avalanche vs Snowball: $25,000 Payoff Math", desc: "Total interest, payoff order and what a $150 extra payment saves.", group: "Debt" },
   { href: "/guides/credit-card-apr-minimum-payment-trap", title: "The Credit Card Minimum Payment Trap", desc: "24% APR daily-rate math on $5K, $10K and $20K balances.", group: "Debt" },
   { href: "/guides/50-30-20-budget-rule-real-numbers", title: "50/30/20 Budget Rule With Real Numbers", desc: "$55K, $85K and $140K households, plus the high-cost-of-living adjustment.", group: "Everyday money" },
+
+  // ── 2026 flagship batch 2 ──
+  { href: "/guides/how-much-house-can-i-afford-2026", title: "How Much House Can I Afford? (2026)", desc: "The 28/36 rule worked on $90K, $150K and $220K incomes with a PITI breakdown.", group: "Borrowing & housing" },
+  { href: "/guides/mortgage-pmi-and-closing-costs-guide", title: "PMI Cancellation and Closing Costs", desc: "80% LTV request, 78% automatic termination, FHA MIP compared, closing costs itemized.", group: "Borrowing & housing" },
+  { href: "/guides/roth-ira-vs-traditional-401k-2026", title: "Roth IRA vs Traditional 401(k) (2026)", desc: "2026 limits, match-first ladder, and the marginal-rate crossover math.", group: "Investing & retirement" },
+  { href: "/guides/capital-gains-tax-rates-2026", title: "Capital Gains Tax Rates 2026", desc: "0%, 15%, 20% brackets, the 3.8% NIIT, wash sales and tax-loss harvesting.", group: "Pay & tax" },
+  { href: "/guides/social-security-claiming-age-62-67-70", title: "Social Security at 62, 67 or 70", desc: "Early reduction, 8% delayed credits and the break-even age math.", group: "Investing & retirement" },
+  { href: "/guides/529-college-savings-plan-rules-2026", title: "529 College Savings Plan Rules (2026)", desc: "Tax-free growth, qualified expenses and the $35,000 Roth rollover rules.", group: "Investing & retirement" },
 ];
 
 /** What each group answers. A directory with no orientation is a list, not a guide. */

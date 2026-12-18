@@ -5,7 +5,7 @@ const PRINCIPAL = 25000;
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const usd2 = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Assumed rates — labelled as assumptions everywhere they appear. */
+/** Assumed rates — labeled as assumptions everywhere they appear. */
 const HYSA_APY = 4.0;
 const CD_APY = 4.5;
 const TBILL_APY = 4.3;

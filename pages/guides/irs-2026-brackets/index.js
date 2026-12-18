@@ -236,9 +236,9 @@ export default function Irs2026({ bracketRows, effectiveRows, breakEvens }) {
           .
         </p>
 
-        <h2 className="mt-10 text-xl font-semibold">Standard deduction or itemise</h2>
+        <h2 className="mt-10 text-xl font-semibold">Standard deduction or itemize</h2>
         <p className="mt-2 text-slate-700">
-          The decision is arithmetic, not preference: itemising only helps when the total of
+          The decision is arithmetic, not preference: itemizing only helps when the total of
           deductible mortgage interest, state and local taxes (capped), charitable giving and
           medical expenses above the floor exceeds the standard deduction. For a single filer in
           2026 that means clearing <strong>{money(STD.Single)}</strong>.
@@ -262,7 +262,7 @@ export default function Irs2026({ bracketRows, effectiveRows, breakEvens }) {
           </tbody>
         </table>
         <p className="mt-3 text-slate-700">
-          Most renters never itemise, and most new homeowners do not either in year one unless the
+          Most renters never itemize, and most new homeowners do not either in year one unless the
           interest and tax together clear the threshold. Bunching charitable gifts into one year is
           the standard tactic for getting above it in alternate years.
         </p>

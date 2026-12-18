@@ -4,7 +4,7 @@
 # More: https://llmstxt.org
 # US Money HQ
 > US Money HQ — free US financial calculators, state-by-state tax math, and scenario tools.
-> 35 calculators offered for indexing, 66 indexable pages total. Authoritative list: https://usmoneyhq.com/sitemap.xml. All free, no signup.
+> 35 calculators offered for indexing, 72 indexable pages total. Authoritative list: https://usmoneyhq.com/sitemap.xml. All free, no signup.
 
 # ── COUNT DISCIPLINE ────────────────────────────────────────────────────────
 # Every count above is DERIVED, never remembered. scripts/sync_llms_txt.py
@@ -17,8 +17,8 @@
 # retired count in prose: the heartbeat's extractor matched this comment's
 # quotation instead of the header, and reported drift on a corrected file.
 #
-# Composition: 35 in-scope calculator roots + 14 guides
-# + 3 category hubs + 14 site/trust pages = 66.
+# Composition: 35 in-scope calculator roots + 20 guides
+# + 3 category hubs + 14 site/trust pages = 72.
 # The other 73 tools are live but out of topical scope (see lib/topical.ts):
 # a money site that also ranks for "how much topsoil do I need" is what an
 # ad reviewer reads as a programmatic aggregator.

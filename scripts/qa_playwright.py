@@ -38,6 +38,12 @@ ROUTES = [
     ("/guides/debt-avalanche-vs-snowball-guide", True),
     ("/guides/credit-card-apr-minimum-payment-trap", True),
     ("/guides/50-30-20-budget-rule-real-numbers", True),
+    ("/guides/how-much-house-can-i-afford-2026", True),
+    ("/guides/mortgage-pmi-and-closing-costs-guide", True),
+    ("/guides/roth-ira-vs-traditional-401k-2026", True),
+    ("/guides/capital-gains-tax-rates-2026", True),
+    ("/guides/social-security-claiming-age-62-67-70", True),
+    ("/guides/529-college-savings-plan-rules-2026", True),
     ("/about", False),
 ]
 
@@ -56,6 +62,7 @@ CHECK_JS = """() => {
     innerWidth: window.innerWidth,
     h1: (document.querySelector('h1') || {}).innerText || '',
     title: document.title,
+    hasNullWord: /\bnull\b/.test(document.body.innerText),
   };
 }"""
 
@@ -139,6 +146,8 @@ def main() -> int:
                     problems.append(f"console errors: {console_errs[:3]}")
                 if page_errs:
                     problems.append(f"page errors: {page_errs[:3]}")
+                if route == "/guides/social-security-claiming-age-62-67-70" and data.get("hasNullWord"):
+                    problems.append("null text: literal \"null\" rendered on the page")
                 if data["broken"]:
                     problems.append(f"broken images: {data['broken'][:3]}")
                 if needs_chart and data["charts"] < 1:
