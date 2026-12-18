@@ -1,0 +1,147 @@
+{
+ "site": "https://usmoneyhq.com",
+ "generated_at": "2026-12-18",
+ "image_size": {
+  "width": 1000,
+  "height": 1500
+ },
+ "data_source": "marketing/pinterest/pin_data.json (computed by scripts/pin_data.mjs from lib/calc.ts)",
+ "pin_count": 15,
+ "pins": [
+  {
+   "id": 1,
+   "image_path": "marketing/pinterest/pins/pin-01-irs-2026-brackets.png",
+   "board_topic": "2026 US Taxes & Paychecks",
+   "title": "2026 Federal Tax Brackets & Standard Deduction Cheat Sheet (IRS Rev. Proc. 2025-32)",
+   "description": "The 2026 federal tax brackets and standard deduction transcribed from IRS Rev. Proc. 2025-32: $16,100 single, $32,200 married filing jointly, $24,150 head of household, with every bracket threshold shown.",
+   "alt_text": "Dark-slate infographic: 2026 federal tax brackets and standard deduction ($16,100 single, $32,200 joint, $24,150 head of household) with single-filer bracket thresholds",
+   "target_url": "https://usmoneyhq.com/guides/irs-2026-brackets"
+  },
+  {
+   "id": 2,
+   "image_path": "marketing/pinterest/pins/pin-02-100k-take-home-tx-ca-ny.png",
+   "board_topic": "2026 US Taxes & Paychecks",
+   "title": "$100,000 Salary Take-Home Pay: Texas vs California vs New York (2026)",
+   "description": "What a $100,000 single-filer salary leaves after federal tax, FICA and state income tax in Texas, Florida, New Jersey, California and New York \u2014 the nine no-income-tax states compared with the high-tax states.",
+   "alt_text": "Bar chart infographic comparing $100,000 take-home pay: Texas $79,180, New Jersey $74,778, California $74,095, New York $73,442",
+   "target_url": "https://usmoneyhq.com/guides/state-income-tax-comparison-2026"
+  },
+  {
+   "id": 3,
+   "image_path": "marketing/pinterest/pins/pin-03-paycheck-breakdown-65k-120k.png",
+   "board_topic": "2026 US Taxes & Paychecks",
+   "title": "Where Your Paycheck Goes: $65,000 & $120,000 Breakdown (2026)",
+   "description": "Federal withholding, 2026 FICA (6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare) and take-home pay for $65,000 and $120,000 salaries, with the pre-tax 401(k) math.",
+   "alt_text": "Table infographic: $65,000 salary pays $5,620 federal tax and $4,973 FICA leaving $54,408; $120,000 pays $17,570 and $9,180 leaving $93,250",
+   "target_url": "https://usmoneyhq.com/guides/paycheck-deductions-explained-2026"
+  },
+  {
+   "id": 4,
+   "image_path": "marketing/pinterest/pins/pin-04-paycheck-calculator-2026.png",
+   "board_topic": "2026 US Taxes & Paychecks",
+   "title": "2026 US Paycheck Tax Calculator \u2014 See Net Pay Per Check",
+   "description": "Free US paycheck calculator for 2026: federal withholding, FICA and state tax for weekly, biweekly, semimonthly or monthly pay, with every deduction line shown.",
+   "alt_text": "Infographic: a $75,000 salary in Texas nets $2,369 per biweekly paycheck after $7,670 federal tax and $5,738 FICA",
+   "target_url": "https://usmoneyhq.com/paycheck-calculator"
+  },
+  {
+   "id": 5,
+   "image_path": "marketing/pinterest/pins/pin-05-hysa-450-vs-045-10-years.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "High-Yield Savings 4.50% vs Big Bank 0.45% Over 10 Years",
+   "description": "What a 4.50% APY high-yield savings account earns against a 0.45% big-bank account on $10,000 plus $200 a month over ten years \u2014 computed with the US Money HQ savings calculator.",
+   "alt_text": "Bar chart: high-yield savings at 4.50% APY grows $10,000 plus $200 monthly to $45,625 in 10 years vs $35,002 at 0.45%, a $10,623 difference",
+   "target_url": "https://usmoneyhq.com/high-yield-savings-calculator"
+  },
+  {
+   "id": 6,
+   "image_path": "marketing/pinterest/pins/pin-06-hysa-vs-cd-ladder-vs-tbills.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "HYSA vs CD Ladder vs Treasury Bills (FDIC $250K Guide)",
+   "description": "High-yield savings, CD ladder and Treasury bill math on $25,000, with the FDIC $250,000 insurance limit, Form 1099-INT tax treatment and which one wins for money with a date.",
+   "alt_text": "Infographic comparing $25,000 for one year: 12-month CD $26,125, 12-month T-bill $26,075, high-yield savings $26,000",
+   "target_url": "https://usmoneyhq.com/guides/high-yield-savings-vs-cd-2026"
+  },
+  {
+   "id": 7,
+   "image_path": "marketing/pinterest/pins/pin-07-emergency-fund-3-6-9-months.png",
+   "board_topic": "Smart Debt & Budgeting",
+   "title": "Emergency Fund Sizing: 3 vs 6 vs 9 Months of Expenses (2026)",
+   "description": "How to size an emergency fund in months of essential expenses \u2014 3, 6 and 9-month targets worked out, with a monthly runway worksheet and where to keep the money.",
+   "alt_text": "Bar chart of emergency fund targets: $12,000 for 3 months, $24,000 for 6 months and $36,000 for 9 months at $4,000 of monthly essentials",
+   "target_url": "https://usmoneyhq.com/guides/emergency-fund-how-much-2026"
+  },
+  {
+   "id": 8,
+   "image_path": "marketing/pinterest/pins/pin-08-debt-avalanche-vs-snowball-25k.png",
+   "board_topic": "Smart Debt & Budgeting",
+   "title": "Debt Avalanche vs Debt Snowball on $25,000 of Debt",
+   "description": "Avalanche versus snowball worked on $25,000 across four debts: total interest, payoff time and what a $150 extra monthly payment saves, using the US Money HQ payoff calculator.",
+   "alt_text": "Infographic: on $25,000 of debt with $150 extra, avalanche costs $12,150 interest over 61 months against snowball at $17,055 over 89 months",
+   "target_url": "https://usmoneyhq.com/debt-avalanche-vs-snowball"
+  },
+  {
+   "id": 9,
+   "image_path": "marketing/pinterest/pins/pin-09-credit-card-apr-minimum-payment-trap.png",
+   "board_topic": "Smart Debt & Budgeting",
+   "title": "The 24.99% APR Credit Card Minimum Payment Trap",
+   "description": "Why a 2% minimum payment at 24.99% APR never clears the balance \u2014 monthly interest of 2.08% exceeds the minimum \u2014 plus the fixed payment that does: $300 a month clears $9,000 in 48 months.",
+   "alt_text": "Table infographic: at 24.99% APR the 2% minimum on a $5,000 card is $100 against $104 of monthly interest, so the balance never falls",
+   "target_url": "https://usmoneyhq.com/guides/credit-card-apr-minimum-payment-trap"
+  },
+  {
+   "id": 10,
+   "image_path": "marketing/pinterest/pins/pin-10-50-30-20-budget-rule-real-numbers.png",
+   "board_topic": "Smart Debt & Budgeting",
+   "title": "50/30/20 Budget Rule on $55K, $85K & $140K US Salaries",
+   "description": "A 50/30/20 budget worked on real take-home pay for $55,000, $85,000 and $140,000 US households, with the high-cost-of-living adjustment when housing breaks the 50% needs bucket.",
+   "alt_text": "Table infographic: 50/30/20 monthly budgets on $55K, $85K and $140K salaries showing take-home pay, needs and savings in dollars",
+   "target_url": "https://usmoneyhq.com/guides/50-30-20-budget-rule-real-numbers"
+  },
+  {
+   "id": 11,
+   "image_path": "marketing/pinterest/pins/pin-11-how-much-house-can-i-afford-2026.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "How Much House Can You Afford on $90K, $150K & $220K?",
+   "description": "The 28/36 debt-to-income rule applied to $90,000, $150,000 and $220,000 incomes, with a full PITI breakdown including property tax, insurance and PMI.",
+   "alt_text": "Bar chart: the 28/36 rule supports about $298,258 of house on $90K income, $483,182 on $150K and $698,927 on $220K",
+   "target_url": "https://usmoneyhq.com/guides/how-much-house-can-i-afford-2026"
+  },
+  {
+   "id": 12,
+   "image_path": "marketing/pinterest/pins/pin-12-pmi-drop-off-78-80-ltv.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "Mortgage PMI Drop-Off (78%/80% LTV) & Closing Costs Guide",
+   "description": "Private mortgage insurance cancellation rules under the Homeowners Protection Act \u2014 request at 80% LTV, automatic at 78% \u2014 plus FHA MIP compared and a 2-5% closing cost itemization.",
+   "alt_text": "Infographic: PMI on a $400,000 home is $158 a month at 5% down and $150 at 10% down, cancelling at 78% loan-to-value",
+   "target_url": "https://usmoneyhq.com/guides/mortgage-pmi-and-closing-costs-guide"
+  },
+  {
+   "id": 13,
+   "image_path": "marketing/pinterest/pins/pin-13-roth-ira-vs-traditional-401k-2026.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "Roth IRA vs Traditional 401(k) \u2014 2026 Limits $24,500 / $7,500",
+   "description": "Roth IRA versus traditional 401(k) in 2026: the $24,500 401(k) limit, the $7,500 IRA limit, the employer-match ladder and the marginal-rate crossover that decides which wins.",
+   "alt_text": "Bar chart: traditional 401(k) after-tax $1,940,846 vs Roth IRA $1,658,843 on $12,000 a year from age 30 to 65 at 7%",
+   "target_url": "https://usmoneyhq.com/roth-ira-vs-401k-calculator"
+  },
+  {
+   "id": 14,
+   "image_path": "marketing/pinterest/pins/pin-14-capital-gains-tax-rates-2026.png",
+   "board_topic": "2026 US Taxes & Paychecks",
+   "title": "2026 Long-Term Capital Gains Tax Brackets: 0%, 15%, 20%",
+   "description": "2026 long-term capital gains brackets (0% to $49,450, 15% to $545,500, 20% above), short-term versus long-term treatment, the 3.8% net investment income tax, wash sales and tax-loss harvesting.",
+   "alt_text": "Infographic: a $50,000 long-term capital gain is taxed at 15% effective ($7,500) versus $10,350 if short-term",
+   "target_url": "https://usmoneyhq.com/guides/capital-gains-tax-rates-2026"
+  },
+  {
+   "id": 15,
+   "image_path": "marketing/pinterest/pins/pin-15-social-security-62-67-70-break-even.png",
+   "board_topic": "Savings, Mortgages & Retirement",
+   "title": "Social Security at 62 vs 67 vs 70: Exact Break-Even Ages (2026)",
+   "description": "Early claiming reduction, delayed retirement credits of 8% a year past full retirement age, and the cumulative break-even age for a $90,000 salary \u2014 computed with the 2026 SSA bend points.",
+   "alt_text": "Bar chart: Social Security monthly benefit on a $90,000 salary is $2,202 at 62, $3,146 at 67 and $3,901 at 70",
+   "target_url": "https://usmoneyhq.com/guides/social-security-claiming-age-62-67-70"
+  }
+ ]
+}

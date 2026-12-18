@@ -1,0 +1,238 @@
+{
+ "generatedAt": "2026-12-18",
+ "taxYear": 2026,
+ "std": {
+  "single": 16100,
+  "married": 32200,
+  "hoh": 24150
+ },
+ "ssWageBase": 184500,
+ "brackets": [
+  {
+   "rate": "10%",
+   "upTo": 12400
+  },
+  {
+   "rate": "12%",
+   "upTo": 50400
+  },
+  {
+   "rate": "22%",
+   "upTo": 105700
+  },
+  {
+   "rate": "24%",
+   "upTo": 201775
+  },
+  {
+   "rate": "32%",
+   "upTo": 256225
+  },
+  {
+   "rate": "35%",
+   "upTo": 640600
+  },
+  {
+   "rate": "37%",
+   "upTo": null
+  }
+ ],
+ "netStates": [
+  {
+   "abbr": "TX",
+   "stateTax": 0,
+   "net": 79180
+  },
+  {
+   "abbr": "FL",
+   "stateTax": 0,
+   "net": 79180
+  },
+  {
+   "abbr": "CA",
+   "stateTax": 5085,
+   "net": 74095
+  },
+  {
+   "abbr": "NY",
+   "stateTax": 5738,
+   "net": 73442
+  },
+  {
+   "abbr": "NJ",
+   "stateTax": 4402,
+   "net": 74778
+  }
+ ],
+ "split": [
+  {
+   "salary": 65000,
+   "fed": 5620,
+   "fica": 4973,
+   "net": 54408
+  },
+  {
+   "salary": 120000,
+   "fed": 17570,
+   "fica": 9180,
+   "net": 93250
+  }
+ ],
+ "paycheck": {
+  "salary": 75000,
+  "fed": 7670,
+  "fica": 5738,
+  "net": 61593,
+  "perCheck": 2369
+ },
+ "hysa": {
+  "hysaBalance": 45625,
+  "bankBalance": 35002,
+  "extraInterest": 10623,
+  "contributed": 34000
+ },
+ "cashOneYear": {
+  "hysa": 26019,
+  "cd": 26125,
+  "tbill": 26075
+ },
+ "emergency": [
+  {
+   "months": 3,
+   "target": 12000
+  },
+  {
+   "months": 6,
+   "target": 24000
+  },
+  {
+   "months": 9,
+   "target": 36000
+  }
+ ],
+ "debt": {
+  "total": 25000,
+  "avalancheInterest": 12150,
+  "snowballInterest": 17055,
+  "avalancheMonths": 61,
+  "snowballMonths": 89,
+  "interestSaved": 4904,
+  "monthsSaved": 28
+ },
+ "minPay": [
+  {
+   "balance": 5000,
+   "months": 600,
+   "interest": 80796
+  },
+  {
+   "balance": 10000,
+   "months": 600,
+   "interest": 161593
+  },
+  {
+   "balance": 20000,
+   "months": 600,
+   "interest": 323186
+  }
+ ],
+ "fixedPay": {
+  "balance": 9000,
+  "apr": 24.99,
+  "payment": 300,
+  "months": 48,
+  "interest": 5267
+ },
+ "budget": [
+  {
+   "gross": 55000,
+   "netMonthly": 3864,
+   "needs": 1932,
+   "wants": 1159,
+   "savings": 773
+  },
+  {
+   "gross": 85000,
+   "netMonthly": 5719,
+   "needs": 2859,
+   "wants": 1716,
+   "savings": 1144
+  },
+  {
+   "gross": 140000,
+   "netMonthly": 8913,
+   "needs": 4457,
+   "wants": 2674,
+   "savings": 1783
+  }
+ ],
+ "afford": [
+  {
+   "income": 90000,
+   "price": 298258,
+   "payment": 2100,
+   "budget": 2100
+  },
+  {
+   "income": 150000,
+   "price": 483182,
+   "payment": 3500,
+   "budget": 3500
+  },
+  {
+   "income": 220000,
+   "price": 698927,
+   "payment": 5133,
+   "budget": 5133
+  }
+ ],
+ "pmi": {
+  "price": 400000,
+  "pmi5": 158,
+  "pmi10": 150,
+  "monthsToCancel": 109,
+  "totalPmi": 16350,
+  "closingCosts": 12000,
+  "pi": 2275
+ },
+ "roth": {
+  "rothAfterTax": 1658843,
+  "tradAfterTax": 1940846,
+  "tradBalance": 2488264,
+  "matchTotal": 210000,
+  "upfrontTaxBreakYear": 2880
+ },
+ "capGains": {
+  "gain": 50000,
+  "income": 60000,
+  "longTax": 7500,
+  "longRate": 15,
+  "shortTax": 10350,
+  "shortRate": 20.7,
+  "zeroUpTo": 49450,
+  "fifteenUpTo": 545500
+ },
+ "social": [
+  {
+   "age": 62,
+   "monthly": 2202,
+   "annual": 26425,
+   "factor": 0.7,
+   "breakEvenAge": 78.7
+  },
+  {
+   "age": 67,
+   "monthly": 3146,
+   "annual": 37751,
+   "factor": 1,
+   "breakEvenAge": null
+  },
+  {
+   "age": 70,
+   "monthly": 3901,
+   "annual": 46811,
+   "factor": 1.24,
+   "breakEvenAge": 82.5
+  }
+ ]
+}
