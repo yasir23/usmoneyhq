@@ -36,6 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_TS = ROOT / "lib" / "tools.ts"
 TOPICAL_TS = ROOT / "lib" / "topical.ts"
+INDEXING_TS = ROOT / "lib" / "indexing.ts"
 LLMS = ROOT / "public" / "llms.txt"
 BUILT_SITEMAP = ROOT / ".next" / "server" / "app" / "sitemap.xml.body"
 
@@ -74,6 +75,18 @@ def parse_out_of_scope(text: str) -> set[str]:
     body = text.split("OUT_OF_SCOPE_SLUGS", 1)
     if len(body) < 2:
         raise SystemExit("sync_llms_txt: OUT_OF_SCOPE_SLUGS not found in lib/topical.ts")
+    chunk = body[1].split("];", 1)[0]
+    return set(re.findall(r'"([a-z0-9\-]+)"', chunk))
+
+
+def parse_indexed_allowlist() -> set[str]:
+    """Curated flagship allowlist from lib/indexing.ts (empty = no allowlist)."""
+    if not INDEXING_TS.exists():
+        return set()
+    text = INDEXING_TS.read_text(encoding="utf-8")
+    body = text.split("INDEXED_TOOL_SLUGS", 1)
+    if len(body) < 2:
+        return set()
     chunk = body[1].split("];", 1)[0]
     return set(re.findall(r'"([a-z0-9\-]+)"', chunk))
 
@@ -178,6 +191,9 @@ def main() -> int:
     if unknown:
         raise SystemExit(f"sync_llms_txt: out-of-scope slugs not in registry: {unknown}")
 
+    _allow = parse_indexed_allowlist()
+    if _allow:
+        out_of_scope = set(out_of_scope) | ({s for s, _ in entries} - _allow)
     in_scope = [(s, n) for s, n in entries if s not in out_of_scope]
     urls = sitemap_page_list()
     pages = len(urls)

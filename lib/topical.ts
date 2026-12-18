@@ -1,5 +1,6 @@
 import { TOOLS } from "./tools";
 import { CATEGORIES, categorize } from "./categories";
+import { INDEXED_TOOL_SLUGS } from "./indexing";
 
 /**
  * Which tools may be offered to search engines.
@@ -84,6 +85,20 @@ export const OUT_OF_SCOPE_SLUGS: readonly string[] = [
 
 const OUT_OF_SCOPE = new Set(OUT_OF_SCOPE_SLUGS);
 
+// Curated flagship allowlist (Slice B). A slug that is not on the allowlist is
+// treated exactly like an out-of-scope tool: noindex,follow + off the sitemap.
+const INDEXED = new Set(INDEXED_TOOL_SLUGS);
+{
+  const knownSlugs = new Set(TOOLS.map((t) => t.slug));
+  const unknownIndexed = INDEXED_TOOL_SLUGS.filter((s) => !knownSlugs.has(s));
+  if (unknownIndexed.length) {
+    throw new Error(
+      "topical.ts: INDEXED_TOOL_SLUGS references slugs that are not tools: " +
+        unknownIndexed.join(", ")
+    );
+  }
+}
+
 // Guard: a typo'd slug here would silently do nothing, and the page it was meant
 // to exclude would keep being published. Fail the build instead of under-reporting.
 const KNOWN = new Set(TOOLS.map((t) => t.slug));
@@ -98,7 +113,8 @@ if (unknown.length) {
 
 /** True when the tool's subject is outside the site's money remit. */
 export function isOutOfScope(slug: string): boolean {
-  return OUT_OF_SCOPE.has(slug);
+  // Indexable only if on the curated allowlist AND not topically out of scope.
+  return OUT_OF_SCOPE.has(slug) || !INDEXED.has(slug);
 }
 
 /** The tools that may be offered to search engines. Derived, never hand-listed. */

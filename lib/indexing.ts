@@ -55,3 +55,47 @@
  * them. If a pair still shows ~99% similarity, it is still a doorway page.
  */
 export const VARIANT_PAGES_INDEXED = false;
+
+/**
+ * Curated flagship allowlist (AdSense "substantial unique value").
+ *
+ * ONLY these tools are indexable + appear in sitemap.xml. Every other tool
+ * stays live and functional but emits `noindex, follow` via ToolPageShell
+ * (which reads isOutOfScope()) and is dropped from hubs and related lists.
+ * lib/topical.ts intersects this with OUT_OF_SCOPE_SLUGS, so a slug here that
+ * is also out of scope stays out of scope. A typo fails the build.
+ */
+export const INDEXED_TOOL_SLUGS: readonly string[] = [
+  "mortgage-calculator",
+  "auto-loan-calculator",
+  "salary-after-tax-calculator",
+  "paycheck-calculator",
+  "debt-payoff-calculator",
+  "dti-calculator",
+  "retirement-calculator",
+  "tax-calculator",
+  "credit-card-payoff-calculator",
+  "home-affordability-calculator",
+  "compound-interest-calculator",
+  "cd-calculator",
+  "student-loan-calculator",
+  "loan-calculator",
+  "savings-goal-calculator",
+  "net-worth-calculator",
+  "budget-calculator",
+  "inflation-calculator",
+  "401k-calculator",
+  "emergency-fund-calculator",
+  "closing-costs-calculator",
+  "property-tax-calculator",
+  "capital-gains-calculator",
+  "amortization-schedule-calculator",
+  "529-calculator",
+  "tax-bracket-calculator",
+  "social-security-calculator",
+  "debt-snowball-calculator",
+  "savings-bonds-calculator",
+  "rmd-calculator",
+  "take-home-pay-calculator",
+  "personal-loan-calculator",
+];

@@ -35,7 +35,7 @@ LIVE_SITEMAP = "https://usmoneyhq.com/sitemap.xml"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; llms-count-check/1.0)"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sync_llms_txt import parse_out_of_scope, parse_registry  # noqa: E402
+from sync_llms_txt import parse_out_of_scope, parse_registry, parse_indexed_allowlist  # noqa: E402
 
 
 def sitemap_loc_count(live: bool) -> int:
@@ -74,7 +74,9 @@ def main() -> int:
 
     entries = parse_registry(TOOLS_TS.read_text(encoding="utf-8"))
     out_of_scope = parse_out_of_scope(TOPICAL_TS.read_text(encoding="utf-8"))
-    in_scope = [s for s, _ in entries if s not in out_of_scope]
+    _allow = parse_indexed_allowlist()
+    in_scope = [s for s, _ in entries if s not in out_of_scope and (not _allow or s in _allow)]
+    _effective_out = {s for s, _ in entries} - set(in_scope)
     pages = sitemap_loc_count(live)
     text = LLMS.read_text(encoding="utf-8")
 
@@ -124,7 +126,7 @@ def main() -> int:
             failures.append(f"advertises /{slug} which is not an in-scope tool")
 
     # 4. nothing out of scope may be advertised as a calculator entry anywhere
-    for slug in sorted(out_of_scope):
+    for slug in sorted(_effective_out):
         if re.search(rf"usmoneyhq\.com/{re.escape(slug)}(?![a-z0-9\-])", text):
             failures.append(f"advertises out-of-scope /{slug}")
 

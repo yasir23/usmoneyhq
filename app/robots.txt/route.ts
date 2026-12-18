@@ -47,6 +47,12 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 # ─────────────────────────────────────────────────────────────────────────────
 # AI TRAINING crawlers — BLOCKED.
 # ─────────────────────────────────────────────────────────────────────────────
