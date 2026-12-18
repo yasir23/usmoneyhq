@@ -91,20 +91,67 @@ export default function GuidesHub() {
         <link rel="canonical" href={`${SITE_URL}/guides`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       </Head>
+      <section className="guide-hero">
+        <div className="container">
+          <div className="guide-hero-inner">
+            <div>
+              <span className="hero-eyebrow">Plain English · Calculator built in</span>
+              <h1>Money Guides, No Jargon</h1>
+              <p className="lede">
+                {GUIDES.length} guides, each with the calculator built into the page — so you can
+                read why the answer is what it is, then run your own numbers without leaving.
+              </p>
+              <div className="guide-meta">
+                <span>Fact-checked for 2026 data</span>
+                <span>·</span>
+                <span>Sourced from IRS, SSA, CFPB and Federal Reserve publications</span>
+              </div>
+            </div>
+            <img
+              src="/art/cat-guides.svg"
+              width="480"
+              height="240"
+              alt="Guide page illustration with an embedded data chart"
+            />
+          </div>
+        </div>
+      </section>
+
       <main className="container">
         <nav className="breadcrumbs">
-          <span>Home</span> <span aria-hidden="true">›</span> <span>Guides</span>
+          <Link href="/">Home</Link> <span aria-hidden="true">›</span> <span>Guides</span>
         </nav>
-        <h1>Money Guides, No Jargon</h1>
-        {/*
-          The count is derived from GUIDES, not typed. The previous version said
-          "Four cornerstone guides" above a grid of eighteen and had no way to
-          notice it had gone stale.
-        */}
-        <p className="sub">
-          {GUIDES.length} guides, each with the calculator built into the page — so you can
-          read why the answer is what it is, then run your own numbers without leaving.
-        </p>
+
+        <div className="cat-tiles" style={{ marginTop: 8 }}>
+          <Link href="/guides/irs-2026-brackets" className="cat-tile">
+            <img src="/art/cat-taxes-paycheck.svg" width="480" height="240" alt="Paycheck breakdown graphic showing gross pay split into federal tax, FICA and take-home pay" />
+            <div className="cat-tile-body">
+              <h3>2026 Tax Brackets, Read From the Source</h3>
+              <p>Every bracket threshold and standard deduction from IRS Rev. Proc. 2025-32.</p>
+            </div>
+          </Link>
+          <Link href="/guides/best-high-yield-savings-2026" className="cat-tile">
+            <img src="/art/cat-banking-savings.svg" width="480" height="240" alt="Chart graphic comparing a high-yield savings balance against a national-average account" />
+            <div className="cat-tile-body">
+              <h3>High-Yield Savings in 2026</h3>
+              <p>What your emergency fund should earn, and the FDIC limit that caps it.</p>
+            </div>
+          </Link>
+          <Link href="/guides/debt-payoff-guide" className="cat-tile">
+            <img src="/art/cat-credit-debt.svg" width="480" height="240" alt="Chart graphic comparing avalanche and snowball debt payoff curves" />
+            <div className="cat-tile-body">
+              <h3>The Fastest Way to Pay Off Debt</h3>
+              <p>Avalanche against snowball, and what an extra payment actually removes.</p>
+            </div>
+          </Link>
+          <Link href="/guides/401k-guide" className="cat-tile">
+            <img src="/art/cat-investing-retirement.svg" width="480" height="240" alt="Chart graphic showing compounding growth with an employer match" />
+            <div className="cat-tile-body">
+              <h3>The 401(k) Guide</h3>
+              <p>Employer match, 2026 limits, and traditional against Roth in after-tax dollars.</p>
+            </div>
+          </Link>
+        </div>
 
         <div className="seo" style={{ maxWidth: 760, margin: "0 auto" }}>
           <h2>How to use these</h2>

@@ -1,8 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { hysaCompare, compareDebtStrategies, rothVs401k, EXAMPLE_DEBTS } from "../lib/calc";
-import type { DebtItem } from "../lib/calc";
+import {
+  hysaCompare,
+  compareDebtStrategies,
+  rothVs401k,
+  EXAMPLE_DEBTS,
+  monthlyPayment,
+  yearlyAmortization,
+  paycheckBreakdown,
+  retirement401k,
+  compoundInterest,
+} from "../lib/calc";
+import type { DebtItem, Filing } from "../lib/calc";
 
 type Series = { name: string; color: string; points: number[] };
 
@@ -10,40 +20,106 @@ function money(n: number) {
   return "$" + Math.round(n).toLocaleString("en-US");
 }
 
-/** Responsive SVG line chart (no external library, tabular numbers). */
-function LineChart({ series, aria }: { series: Series[]; aria: string }) {
+function compact(n: number) {
+  if (Math.abs(n) >= 1_000_000) return "$" + (n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1) + "M";
+  if (Math.abs(n) >= 1_000) return "$" + Math.round(n / 1_000) + "k";
+  return "$" + Math.round(n);
+}
+
+/** Responsive SVG line chart (no external library, tabular numbers, gridlines + y-axis labels). */
+function LineChart({ series, aria, caption }: { series: Series[]; aria: string; caption?: string }) {
   const W = 640;
-  const H = 240;
-  const PAD = 14;
+  const H = 260;
+  const PAD_L = 58;
+  const PAD_R = 14;
+  const PAD_T = 14;
+  const PAD_B = 26;
   const maxLen = Math.max(1, ...series.map((s) => s.points.length));
   const max = Math.max(1, ...series.flatMap((s) => s.points));
-  const x = (i: number) => PAD + (i / Math.max(1, maxLen - 1)) * (W - 2 * PAD);
-  const y = (v: number) => H - PAD - (v / max) * (H - 2 * PAD);
+  const x = (i: number) => PAD_L + (i / Math.max(1, maxLen - 1)) * (W - PAD_L - PAD_R);
+  const y = (v: number) => H - PAD_B - (v / max) * (H - PAD_T - PAD_B);
+
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => max * f);
 
   return (
-    <div className="chart-card" style={{ marginTop: 18 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ width: "100%", height: "auto" }}>
-        <line x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} stroke="#E2E8F0" strokeWidth="1" />
+    <div className="chart-card">
+      <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} preserveAspectRatio="none">
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={PAD_L} y1={y(t)} x2={W - PAD_R} y2={y(t)} stroke="#E2E8F0" strokeWidth="1" />
+            <text x={PAD_L - 8} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#94A3B8">
+              {compact(t)}
+            </text>
+          </g>
+        ))}
+        <line x1={PAD_L} y1={H - PAD_B} x2={W - PAD_R} y2={H - PAD_B} stroke="#CBD5E1" strokeWidth="1" />
         {series.map((s) => (
           <polyline
             key={s.name}
             fill="none"
             stroke={s.color}
             strokeWidth="2.5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
             points={s.points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}
           />
         ))}
       </svg>
-      <div style={{ display: "flex", gap: 16, fontSize: 13, flexWrap: "wrap" }}>
+      <div className="chart-legend">
         {series.map((s) => (
-          <span key={s.name} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 10, height: 10, background: s.color, display: "inline-block", borderRadius: 2 }} />
-            {s.name} — end value {money(s.points[s.points.length - 1] ?? 0)}
+          <span key={s.name}>
+            <span className="swatch" style={{ background: s.color }} />
+            {s.name} — end value <strong>{money(s.points[s.points.length - 1] ?? 0)}</strong>
+          </span>
+        ))}
+      </div>
+      {caption && <p className="chart-cap">{caption}</p>}
+    </div>
+  );
+}
+
+/** Horizontal stacked bar for a paycheck: net + each withholding line. */
+function PaycheckBar({
+  net, federal, fica, state,
+}: { net: number; federal: number; fica: number; state: number }) {
+  const parts = [
+    { label: "Take-home pay", value: net, color: "#10B981" },
+    { label: "Federal income tax", value: federal, color: "#475569" },
+    { label: "Social Security + Medicare", value: fica, color: "#64748B" },
+    { label: "State tax", value: state, color: "#94A3B8" },
+  ];
+  const total = Math.max(1, parts.reduce((a, p) => a + p.value, 0));
+  let offset = 0;
+  return (
+    <div className="chart-card">
+      <svg className="chart-svg" viewBox="0 0 640 96" role="img" aria-label="Per-paycheck breakdown: take-home pay against federal tax, FICA and state tax">
+        {parts.map((p) => {
+          const w = (p.value / total) * 612;
+          const x = 14 + offset;
+          offset += w;
+          return w > 0 ? <rect key={p.label} x={x} y={20} width={Math.max(1, w)} height={34} rx="4" fill={p.color} /> : null;
+        })}
+        <text x="14" y="76" fontSize="11" fill="#64748B">
+          One paycheck — bars are proportional to dollars withheld
+        </text>
+      </svg>
+      <div className="chart-legend">
+        {parts.map((p) => (
+          <span key={p.label}>
+            <span className="swatch" style={{ background: p.color }} />
+            {p.label} <strong>{money(p.value)}</strong>
           </span>
         ))}
       </div>
     </div>
   );
+}
+
+function yearsSeries(years: number, points: number): number[] {
+  const n = Math.max(2, Math.min(40, Math.round(points)));
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) out.push(Math.round((years * i) / (n - 1)));
+  return Array.from(new Set(out));
 }
 
 export default function CalcChart({ slug, values }: { slug: string; values: Record<string, number | string> }) {
@@ -71,10 +147,76 @@ export default function CalcChart({ slug, values }: { slug: string; values: Reco
     );
   }, [slug, values]);
 
+  const mortgage = useMemo(() => {
+    if (slug !== "mortgage-calculator") return null;
+    const amount = Number(values.amount) || 0;
+    const downPct = Number(values.down) || 0;
+    const rate = Number(values.rate) || 0;
+    const years = Number(values.years) || 30;
+    const extra = Number(values.extra) || 0;
+    const principal = Math.max(0, amount - (amount * downPct) / 100);
+    if (principal <= 0) return null;
+    const payment = monthlyPayment(principal, rate, years * 12);
+    const base = yearlyAmortization(principal, rate, payment, years * 12 + 12);
+    if (base.length === 0) return null;
+    const withExtra = extra > 0 ? yearlyAmortization(principal, rate, payment + extra, years * 12 + 12) : null;
+    const pad = (rows: typeof base, len: number) => {
+      const arr = rows.map((r) => r.balance);
+      while (arr.length < len) arr.push(0);
+      return arr;
+    };
+    const len = Math.max(base.length, withExtra ? withExtra.length : 0);
+    return {
+      scheduled: pad(base, len),
+      withExtra: withExtra ? pad(withExtra, len) : null,
+      totalInterest: base.reduce((a, r) => a + r.interest, 0),
+      payment,
+    };
+  }, [slug, values]);
+
+  const paycheck = useMemo(() => {
+    if (slug !== "paycheck-calculator") return null;
+    const salary = Number(values.salary) || 0;
+    const state = String(values.state || "TX");
+    const filing = (values.filing === "married" ? "married" : "single") as Filing;
+    const periods = Number(values.periods) || 26;
+    if (salary <= 0) return null;
+    return paycheckBreakdown(salary, state, filing, periods);
+  }, [slug, values]);
+
+  const k401 = useMemo(() => {
+    if (slug !== "401k-calculator") return null;
+    const current = Number(values.current) || 0;
+    const monthly = Number(values.monthly) || 0;
+    const matchPct = Number(values.matchPct) || 0;
+    const capPct = Number(values.capPct) || 0;
+    const salary = Number(values.salary) || 0;
+    const rate = Number(values.rate) || 0;
+    const years = Math.max(1, Number(values.years) || 25);
+    const xs = yearsSeries(years, 13);
+    const withMatch = xs.map((y) => retirement401k(current, monthly, matchPct, capPct, salary, rate, y).balance);
+    const noMatch = xs.map((y) => retirement401k(current, monthly, 0, 0, salary, rate, y).balance);
+    return { withMatch, noMatch };
+  }, [slug, values]);
+
+  const compound = useMemo(() => {
+    if (slug !== "compound-interest-calculator") return null;
+    const principal = Number(values.principal) || 0;
+    const rate = Number(values.rate) || 0;
+    const years = Math.max(1, Number(values.years) || 20);
+    const compounds = Number(values.compounds) || 12;
+    const contribution = Number(values.contribution) || 0;
+    const xs = yearsSeries(years, 13);
+    const value = xs.map((y) => compoundInterest(principal, rate, y, compounds, contribution).futureValue);
+    const contributed = xs.map((y) => principal + contribution * 12 * y);
+    return { value, contributed };
+  }, [slug, values]);
+
   if (hysa) {
     return (
       <LineChart
         aria="HYSA vs national average savings balance by year"
+        caption="Projected balance by year, compounded monthly with your monthly contribution."
         series={[
           { name: "High-yield APY", color: "#10B981", points: hysa.hysaSeries },
           { name: "National average APY", color: "#94A3B8", points: hysa.bankSeries },
@@ -88,8 +230,8 @@ export default function CalcChart({ slug, values }: { slug: string; values: Reco
       setDebts((prev) => prev.map((d, idx) => (idx === i ? { ...d, [k]: val } : d)));
     };
     return (
-      <div style={{ marginTop: 18 }}>
-        <div className="debt-editor">
+      <div>
+        <div className="debt-editor chart-card">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead>
               <tr>
@@ -124,6 +266,7 @@ export default function CalcChart({ slug, values }: { slug: string; values: Reco
           </table>
           <button
             type="button"
+            style={{ marginTop: 10 }}
             onClick={() => setDebts((p) => [...p, { name: "New debt", balance: 2000, apr: 15, min: 50 }])}
           >
             Add debt
@@ -162,9 +305,61 @@ export default function CalcChart({ slug, values }: { slug: string; values: Reco
     return (
       <LineChart
         aria="Roth IRA vs traditional 401(k) after-tax balance by year"
+        caption="After-tax balance by year — the 401(k) line is discounted by your expected retirement rate."
         series={[
           { name: "Roth IRA (after tax)", color: "#10B981", points: roth.rothSeries },
           { name: "401(k) after tax", color: "#94A3B8", points: roth.tradAfterTaxSeries },
+        ]}
+      />
+    );
+  }
+
+  if (mortgage) {
+    return (
+      <LineChart
+        aria="Mortgage loan balance by year, with and without an extra monthly payment"
+        caption={
+          mortgage.withExtra
+            ? `Remaining loan balance by year. Scheduled payment ${money(mortgage.payment)} a month; total interest ${money(mortgage.totalInterest)}.`
+            : `Remaining loan balance by year on a scheduled payment of ${money(mortgage.payment)} a month, total interest ${money(mortgage.totalInterest)}. Add an extra monthly payment to see the curve pull in.`
+        }
+        series={
+          mortgage.withExtra
+            ? [
+                { name: "With extra payment", color: "#10B981", points: mortgage.withExtra },
+                { name: "Scheduled payment", color: "#94A3B8", points: mortgage.scheduled },
+              ]
+            : [{ name: "Remaining balance", color: "#10B981", points: mortgage.scheduled }]
+        }
+      />
+    );
+  }
+
+  if (paycheck) {
+    return <PaycheckBar net={paycheck.net} federal={paycheck.federal} fica={paycheck.fica} state={paycheck.state} />;
+  }
+
+  if (k401) {
+    return (
+      <LineChart
+        aria="401(k) projected balance by year, with and without the employer match"
+        caption="Projected balance by year at your assumed return. The top line includes the employer match."
+        series={[
+          { name: "With employer match", color: "#10B981", points: k401.withMatch },
+          { name: "Your contributions only", color: "#94A3B8", points: k401.noMatch },
+        ]}
+      />
+    );
+  }
+
+  if (compound) {
+    return (
+      <LineChart
+        aria="Compound interest growth: total balance against total contributions by year"
+        caption="Total balance against the money you put in — the gap between the lines is interest earned."
+        series={[
+          { name: "Total balance", color: "#10B981", points: compound.value },
+          { name: "Total contributions", color: "#94A3B8", points: compound.contributed },
         ]}
       />
     );

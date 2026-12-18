@@ -65,6 +65,13 @@ export default function About() {
           <h2>Contact</h2>
           <p>Questions or corrections? See the <a href="/contact">contact page</a>. We aim to fix formula and data errors within 48 hours of being told about them.</p>
         </div>
+      
+        <p className="note trust-contact">
+          Questions about this page, or a privacy / data request? Email{" "}
+          <a href="mailto:hello@usmoneyhq.com">hello@usmoneyhq.com</a> — one address, a real
+          inbox, and a reply within 2 business days. Full details on the{" "}
+          <a href="/contact">contact page</a>.
+        </p>
       </main>
     </>
   );

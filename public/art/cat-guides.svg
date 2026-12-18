@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Guides illustration: sourced editorial page with an embedded data chart">
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1E293B" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="480" height="240" rx="18" fill="#0F172A"/>
+  <rect width="480" height="240" rx="18" fill="url(#g)" opacity="0.5"/>
+  <rect x="28" y="24" width="86" height="24" rx="12" fill="#064E3B"/>
+  <text x="44" y="40" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6EE7B7" letter-spacing="1.2">GUIDES</text>
+
+  <rect x="28" y="64" width="256" height="152" rx="12" fill="#111C33" stroke="#1E293B"/>
+  <rect x="46" y="82" width="150" height="12" rx="3" fill="#334155"/>
+  <rect x="46" y="104" width="220" height="8" rx="3" fill="#1E293B"/>
+  <rect x="46" y="120" width="196" height="8" rx="3" fill="#1E293B"/>
+  <rect x="46" y="136" width="212" height="8" rx="3" fill="#1E293B"/>
+  <rect x="46" y="152" width="160" height="8" rx="3" fill="#1E293B"/>
+  <rect x="46" y="174" width="90" height="24" rx="6" fill="#064E3B"/>
+  <text x="58" y="190" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#6EE7B7" letter-spacing="1">.GOV CITED</text>
+
+  <rect x="300" y="64" width="152" height="152" rx="12" fill="#111C33" stroke="#1E293B"/>
+  <g>
+    <rect x="320" y="164" width="18" height="30" rx="3" fill="#334155"/>
+    <rect x="348" y="148" width="18" height="46" rx="3" fill="#475569"/>
+    <rect x="376" y="128" width="18" height="66" rx="3" fill="#059669"/>
+    <rect x="404" y="106" width="18" height="88" rx="3" fill="#10B981"/>
+  </g>
+  <text x="320" y="90" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8" letter-spacing="1">DATA CHART</text>
+</svg>

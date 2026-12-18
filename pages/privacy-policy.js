@@ -101,6 +101,13 @@ export default function PrivacyPolicy() {
           <h2>Contact</h2>
           <p>Questions about this policy, or a request under the rights described above: use our <Link href="/contact">contact page</Link>. See also our <Link href="/terms">Terms of Use</Link> and <Link href="/methodology">Methodology &amp; Data Sources</Link>.</p>
         </div>
+      
+        <p className="note trust-contact">
+          Questions about this page, or a privacy / data request? Email{" "}
+          <a href="mailto:hello@usmoneyhq.com">hello@usmoneyhq.com</a> — one address, a real
+          inbox, and a reply within 2 business days. Full details on the{" "}
+          <a href="/contact">contact page</a>.
+        </p>
       </main>
     </>
   );

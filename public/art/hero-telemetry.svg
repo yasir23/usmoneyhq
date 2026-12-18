@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Financial telemetry panel: take-home pay, mortgage payment and 401(k) projection curves">
+  <defs>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="520" rx="20" fill="#0F172A"/>
+  <rect width="900" height="520" rx="20" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- header strip -->
+  <rect x="32" y="28" width="182" height="28" rx="14" fill="#064E3B"/>
+  <circle cx="48" cy="42" r="4" fill="#10B981"/>
+  <text x="60" y="47" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6EE7B7" letter-spacing="1.4">VERIFIED 2026 DATA</text>
+  <text x="868" y="47" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B" letter-spacing="1.2">USMONEYHQ.COM</text>
+
+  <!-- KPI cards -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <rect x="32" y="76" width="256" height="96" rx="12" fill="#111C33" stroke="#1E293B"/>
+    <text x="52" y="102" font-size="11" fill="#94A3B8" letter-spacing="1.1">TAKE-HOME PAY</text>
+    <text x="52" y="136" font-size="27" font-weight="700" fill="#F8FAFC">$61,592</text>
+    <text x="52" y="158" font-size="11" fill="#10B981">$2,368 / biweekly</text>
+
+    <rect x="300" y="76" width="256" height="96" rx="12" fill="#111C33" stroke="#1E293B"/>
+    <text x="320" y="102" font-size="11" fill="#94A3B8" letter-spacing="1.1">MORTGAGE PAYMENT</text>
+    <text x="320" y="136" font-size="27" font-weight="700" fill="#F8FAFC">$2,022</text>
+    <text x="320" y="158" font-size="11" fill="#94A3B8">30-yr fixed · 6.50%</text>
+
+    <rect x="568" y="76" width="300" height="96" rx="12" fill="#111C33" stroke="#1E293B"/>
+    <text x="588" y="102" font-size="11" fill="#94A3B8" letter-spacing="1.1">401(k) AT 65</text>
+    <text x="588" y="136" font-size="27" font-weight="700" fill="#F8FAFC">$1.02M</text>
+    <text x="588" y="158" font-size="11" fill="#10B981">includes employer match</text>
+  </g>
+
+  <!-- main chart panel -->
+  <rect x="32" y="192" width="560" height="296" rx="14" fill="#111C33" stroke="#1E293B"/>
+  <text x="56" y="222" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8" letter-spacing="1.1">PROJECTED BALANCE · 30 YEARS</text>
+
+  <g stroke="#1E293B" stroke-width="1">
+    <line x1="56" y1="262" x2="568" y2="262"/>
+    <line x1="56" y1="320" x2="568" y2="320"/>
+    <line x1="56" y1="378" x2="568" y2="378"/>
+    <line x1="56" y1="436" x2="568" y2="436"/>
+  </g>
+
+  <path d="M56 436 C120 430 150 418 196 402 C250 383 280 366 328 338 C382 306 410 282 458 244 C506 206 532 186 568 162 L568 436 Z" fill="url(#area)"/>
+  <path d="M56 436 C120 430 150 418 196 402 C250 383 280 366 328 338 C382 306 410 282 458 244 C506 206 532 186 568 162" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 436 C130 431 180 424 236 414 C300 402 350 390 410 374 C470 358 520 344 568 330" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="10" fill="#64748B">
+    <text x="56" y="458">YEAR 0</text>
+    <text x="240" y="458">YEAR 10</text>
+    <text x="420" y="458">YEAR 20</text>
+    <text x="530" y="458">YEAR 30</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">
+    <circle cx="340" cy="234" r="4" fill="#10B981"/>
+    <text x="352" y="238">with match</text>
+    <circle cx="340" cy="258" r="4" fill="#475569"/>
+    <text x="352" y="262">contributions only</text>
+  </g>
+
+  <!-- right column -->
+  <rect x="608" y="192" width="260" height="138" rx="14" fill="#111C33" stroke="#1E293B"/>
+  <text x="628" y="222" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8" letter-spacing="1.1">FEDERAL BRACKETS · 2026</text>
+  <g>
+    <rect x="628" y="300" width="26" height="16" rx="3" fill="#334155"/>
+    <rect x="664" y="288" width="26" height="28" rx="3" fill="#475569"/>
+    <rect x="700" y="276" width="26" height="40" rx="3" fill="#64748B"/>
+    <rect x="736" y="262" width="26" height="54" rx="3" fill="#059669"/>
+    <rect x="772" y="250" width="26" height="66" rx="3" fill="#10B981"/>
+    <rect x="808" y="240" width="26" height="76" rx="3" fill="#6EE7B7"/>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" font-size="10" fill="#64748B">
+    <text x="628" y="326">10%</text><text x="808" y="326">37%</text>
+  </g>
+
+  <rect x="608" y="344" width="260" height="144" rx="14" fill="#111C33" stroke="#1E293B"/>
+  <text x="628" y="374" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8" letter-spacing="1.1">VERIFIED SOURCES</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#CBD5E1">
+    <circle cx="632" cy="398" r="3.5" fill="#10B981"/><text x="646" y="402">IRS Rev. Proc. 2025-32</text>
+    <circle cx="632" cy="424" r="3.5" fill="#10B981"/><text x="646" y="428">SSA wage base 2026</text>
+    <circle cx="632" cy="450" r="3.5" fill="#10B981"/><text x="646" y="454">CFPB · Federal Reserve</text>
+    <circle cx="632" cy="476" r="3.5" fill="#10B981"/><text x="646" y="480">FDIC coverage rules</text>
+  </g>
+</svg>

@@ -16,6 +16,47 @@ const HOMEPAGE_DESC =
   "debt payoff and retirement. State-specific, sourced from IRS, SSA and state " +
   "revenue figures, with the formula and exclusions shown beside every result.";
 
+/** The five calculators a first-time visitor is most likely to need. */
+const QUICK_LAUNCH = [
+  { slug: "paycheck-calculator", kicker: "Paycheck", title: "Paycheck Calculator", blurb: "Net pay per check after federal, FICA and state tax." },
+  { slug: "mortgage-calculator", kicker: "Housing", title: "Mortgage Calculator", blurb: "Monthly payment, total interest and amortization." },
+  { slug: "high-yield-savings-calculator", kicker: "Savings", title: "High-Yield Savings", blurb: "What a real APY earns versus the national average." },
+  { slug: "debt-avalanche-vs-snowball", kicker: "Debt", title: "Avalanche vs Snowball", blurb: "Which payoff order clears debt faster and cheaper." },
+  { slug: "roth-ira-vs-401k-calculator", kicker: "Retirement", title: "Roth vs 401(k)", blurb: "After-tax value of each account at retirement." },
+];
+
+/** Featured editorial — each card carries its own bespoke SVG, not a stock image. */
+const FEATURED_GUIDES = [
+  {
+    href: "/guides/irs-2026-brackets",
+    title: "2026 Tax Brackets, Read From the Source",
+    desc: "Every 2026 bracket threshold and standard deduction, transcribed from IRS Rev. Proc. 2025-32 and reconciled against each bracket's own tax figure.",
+    art: "/art/cat-taxes-paycheck.svg",
+    alt: "Paycheck breakdown graphic: take-home pay split into federal tax and FICA",
+  },
+  {
+    href: "/guides/best-high-yield-savings-2026",
+    title: "What a High-Yield Savings Account Actually Earns",
+    desc: "The APY math, the FDIC coverage limit, and why the gap against a national-average account compounds.",
+    art: "/art/cat-banking-savings.svg",
+    alt: "Chart graphic comparing a high-yield savings balance against the national average",
+  },
+  {
+    href: "/guides/debt-payoff-guide",
+    title: "The Fastest Way to Pay Off Debt",
+    desc: "Avalanche against snowball, what an extra payment actually removes, and which method you will stick to.",
+    art: "/art/cat-credit-debt.svg",
+    alt: "Chart graphic comparing avalanche and snowball debt payoff curves",
+  },
+  {
+    href: "/guides/401k-guide",
+    title: "The 401(k) Guide",
+    desc: "Employer match, 2026 contribution limits, and traditional versus Roth in after-tax dollars.",
+    art: "/art/cat-investing-retirement.svg",
+    alt: "Chart graphic showing compounding growth with an employer match",
+  },
+];
+
 /** Homepage — registry-driven tool grid grouped into categories for crawl + UX. */
 
 export default function Home() {
@@ -62,11 +103,6 @@ export default function Home() {
   };
 
   // One categorisation rule, shared with the hub pages.
-  //
-  // This used to hold a second copy that matched on the category NAME, so renaming
-  // a category would silently empty its section here while the hub page kept
-  // working. Matching on slug against the shared helper means a rename cannot
-  // desynchronise the two.
   const grouped = CATEGORIES.map((c) => ({
     ...c,
     tools: filtered.filter((t) => categorize(t.slug).slug === c.slug),
@@ -110,18 +146,135 @@ export default function Home() {
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="US Money HQ — verified 2026 US financial calculators" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </Head>
 
-      <main className="container">
-        <h1>Pay, tax, mortgage and retirement calculators</h1>
-        <p className="sub">
-          Free US money calculators — take-home pay, federal and state tax, mortgage
-          payments, debt payoff and retirement. Every formula and source shown, no
-          sign-up, nothing collected.
-        </p>
+      <section className="hero">
+        <div className="container">
+          <div className="hero-inner">
+            <div>
+              <span className="hero-eyebrow">Verified 2026 data · No sign-up</span>
+              <h1>Know what your money actually does.</h1>
+              <p className="hero-sub">
+                Free US calculators for take-home pay, federal and state tax, mortgage
+                payments, debt payoff and retirement. Every formula, every source and every
+                exclusion is shown beside the number — not hidden behind a login.
+              </p>
+              <div className="hero-ctas">
+                <Link href="#quick-launch" className="btn-primary">
+                  Open a calculator &rarr;
+                </Link>
+                <Link href="/guides" className="btn-ghost">
+                  Read the guides
+                </Link>
+              </div>
+              <div className="trust-strip">
+                <span><strong>Verified 2026 IRS, Federal Reserve &amp; CFPB data</strong></span>
+                <span>Independent US financial tools &amp; guides</span>
+                <span>No account · nothing stored</span>
+              </div>
+            </div>
+            <div>
+              <img
+                className="hero-art"
+                src="/art/hero-telemetry.svg"
+                width="900"
+                height="520"
+                alt="US Money HQ telemetry panel showing take-home pay, a 30-year mortgage payment and a 401(k) projection with the IRS, SSA and CFPB sources behind them"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <div className="search-bar">
+      <main className="container">
+        <section id="quick-launch" aria-labelledby="quick-launch-heading">
+          <div className="section-head">
+            <span className="section-eyebrow">Start here</span>
+            <h2 id="quick-launch-heading">The five calculators people open first</h2>
+            <p>
+              Each one runs in your browser, uses the current published rates and brackets,
+              and shows the arithmetic behind the answer.
+            </p>
+          </div>
+          <div className="quick-launch">
+            {QUICK_LAUNCH.map((c) => (
+              <Link key={c.slug} href={`/${c.slug}`} className="quick-card">
+                <span className="ql-kicker">{c.kicker}</span>
+                <h3>{c.title}</h3>
+                <p>{c.blurb}</p>
+                <span className="ql-go">Open &rarr;</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="tiles-heading">
+          <div className="section-head">
+            <span className="section-eyebrow">Browse by subject</span>
+            <h2 id="tiles-heading">Four money areas, plus the guides</h2>
+          </div>
+          <div className="cat-tiles">
+            <Link href="/paycheck-calculator" className="cat-tile">
+              <img src="/art/cat-taxes-paycheck.svg" width="480" height="240" alt="Paycheck breakdown graphic showing gross pay split into federal tax, FICA and take-home pay" loading="lazy" />
+              <div className="cat-tile-body">
+                <h3>Taxes &amp; Paycheck</h3>
+                <p>Take-home pay, brackets, FICA, state tax and what a raise really adds.</p>
+              </div>
+            </Link>
+            <Link href="/high-yield-savings-calculator" className="cat-tile">
+              <img src="/art/cat-banking-savings.svg" width="480" height="240" alt="Chart graphic comparing a high-yield savings balance against a national-average account" loading="lazy" />
+              <div className="cat-tile-body">
+                <h3>Banking &amp; Savings</h3>
+                <p>HYSA and CD returns, emergency funds, and the FDIC coverage limit.</p>
+              </div>
+            </Link>
+            <Link href="/debt-avalanche-vs-snowball" className="cat-tile">
+              <img src="/art/cat-credit-debt.svg" width="480" height="240" alt="Chart graphic comparing avalanche and snowball debt payoff curves" loading="lazy" />
+              <div className="cat-tile-body">
+                <h3>Credit &amp; Debt</h3>
+                <p>Payoff order, total interest, and what an extra payment removes.</p>
+              </div>
+            </Link>
+            <Link href="/roth-ira-vs-401k-calculator" className="cat-tile">
+              <img src="/art/cat-investing-retirement.svg" width="480" height="240" alt="Chart graphic showing compounding growth with contributions and an employer match" loading="lazy" />
+              <div className="cat-tile-body">
+                <h3>Investing &amp; Retirement</h3>
+                <p>401(k) match, Roth against traditional, RMDs and compounding.</p>
+              </div>
+            </Link>
+            <Link href="/guides" className="cat-tile">
+              <img src="/art/cat-guides.svg" width="480" height="240" alt="Guide page illustration with an embedded data chart" loading="lazy" />
+              <div className="cat-tile-body">
+                <h3>Guides</h3>
+                <p>Plain-English explainers, each with the calculator built into the page.</p>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        <section aria-labelledby="featured-heading">
+          <div className="section-head">
+            <span className="section-eyebrow">Editorial</span>
+            <h2 id="featured-heading">Featured guides</h2>
+          </div>
+          <div className="cat-tiles">
+            {FEATURED_GUIDES.map((g) => (
+              <Link key={g.href} href={g.href} className="cat-tile">
+                <img src={g.art} width="480" height="240" alt={g.alt} loading="lazy" />
+                <div className="cat-tile-body">
+                  <h3>{g.title}</h3>
+                  <p>{g.desc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <div className="search-bar" style={{ marginTop: 44 }}>
           <input
             type="search"
             placeholder={`Search ${TOOLS.length} calculators — try 'mortgage', 'tax', 'bmi'…`}

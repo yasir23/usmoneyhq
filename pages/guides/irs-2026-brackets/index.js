@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { SITE_URL } from "../../../lib/tools";
+import { FactCheckedBadge, KeyTakeaways, SourceList, FinancialDisclaimer } from "../../../components/GuideParts";
 
 /**
  * /guides/irs-2026-brackets
@@ -81,17 +82,37 @@ export default function Irs2026({ bracketRows, effectiveRows, breakEvens }) {
         <link rel="canonical" href={SITE_URL + "/guides/irs-2026-brackets"} />
       </Head>
 
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        <p className="text-xs uppercase tracking-widest text-emerald-700">
-          Original analysis · IRS Rev. Proc. 2025-32 · tax year 2026
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-          2026 tax brackets and the standard deduction, read from the source
-        </h1>
-        <p className="mt-3 text-slate-600">
-          By Yasir Ali Mushtaq · Last updated 8 November 2026 · Figures transcribed from Internal
-          Revenue Service Rev. Proc. 2025-32, §§4.01 and 4.14
-        </p>
+      <main>
+        <section className="guide-hero">
+          <div className="container">
+            <div className="guide-hero-inner">
+              <div>
+                <span className="hero-eyebrow">IRS Rev. Proc. 2025-32 · tax year 2026</span>
+                <h1>2026 tax brackets and the standard deduction, read from the source</h1>
+                <p className="lede">
+                  Every bracket boundary and deduction amount transcribed from the revenue
+                  procedure itself, reconciled against the cumulative tax figure printed
+                  beside each band — then used to compute marginal and effective rates at
+                  four incomes.
+                </p>
+                <div className="guide-meta">
+                  <FactCheckedBadge>Fact-checked for 2026 data</FactCheckedBadge>
+                  <span>By Yasir Ali Mushtaq · Last updated 8 November 2026</span>
+                </div>
+              </div>
+              <img
+                src="/art/cat-taxes-paycheck.svg"
+                width="480"
+                height="240"
+                alt="Paycheck breakdown graphic: gross pay split into federal tax, FICA and take-home pay"
+              />
+            </div>
+          </div>
+        </section>
+
+        <div className="container">
+          <article className="guide-article mx-auto max-w-3xl">
+        <h2 className="mt-8 text-xl font-semibold">The short answer</h2>
 
         <p className="mt-6 text-lg text-slate-800">
           <strong>
@@ -104,6 +125,16 @@ export default function Irs2026({ bracketRows, effectiveRows, breakEvens }) {
           actually cost at four incomes — which is where most people discover that their marginal
           rate and their real rate are two different numbers.
         </p>
+
+        <KeyTakeaways
+          items={[
+            "For 2026 the standard deduction is $16,100 single, $32,200 married filing jointly and $24,150 head of household — every rate band widened with inflation.",
+            "The seven federal rates are unchanged at 10, 12, 22, 24, 32, 35 and 37 percent; only the thresholds moved.",
+            "Being pushed into a higher bracket never reduces take-home pay — only the dollars above the threshold are taxed at the higher rate.",
+            `Marginal rate is the cost of your next dollar; effective rate is what you actually paid. At $220,000 a single filer's last dollar is taxed at 32% while the effective rate on the whole income is ${effectiveRows[3].effective}.`,
+            "Itemizing only helps when mortgage interest, capped SALT, charity and medical expenses together clear your standard deduction.",
+          ]}
+        />
 
         <h2 className="mt-10 text-xl font-semibold">Standard deduction by filing status, 2026</h2>
         <table className="mt-3 w-full border-collapse text-sm">
@@ -330,39 +361,46 @@ export default function Irs2026({ bracketRows, effectiveRows, breakEvens }) {
           Any figure quoted without one is a guess wearing a number's clothes.
         </p>
 
-        <h2 className="mt-10 text-xl font-semibold">Sources and method</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
-          <li>
-            <a
-              className="text-emerald-800 underline"
-              href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
-            >
-              IRS Rev. Proc. 2025-32
-            </a>{" "}
-            — §4.01 tax rate tables, §4.14 standard deduction (retrieved 8 November 2026)
-          </li>
-          <li>
-            <a className="text-emerald-800 underline" href="https://www.irs.gov/forms-pubs/about-publication-17">
-              IRS Publication 17
-            </a>{" "}
-            — filing status and deduction rules
-          </li>
-          <li>
-            <a className="text-emerald-800 underline" href="https://www.ssa.gov/oact/cola/cbb.html">
-              SSA contribution and benefit base
-            </a>{" "}
-            — Social Security wage base, which moves on its own schedule
-          </li>
-        </ul>
-        <p className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500">
-          Figures transcribed from the revenue procedure named above and not from secondary
-          summaries. Effective rates are computed at build time from the published brackets. This is
-          operational information, not tax advice — see our{" "}
-          <Link href="/editorial-policy" className="underline">
-            editorial policy
-          </Link>
-          .
-        </p>
+            <SourceList
+              title="Official sources and method"
+              items={[
+                {
+                  label: "IRS Rev. Proc. 2025-32",
+                  href: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+                  note: "§4.01 tax rate tables, §4.14 standard deduction (retrieved 8 November 2026)",
+                  gov: true,
+                },
+                {
+                  label: "IRS Publication 17",
+                  href: "https://www.irs.gov/forms-pubs/about-publication-17",
+                  note: "filing status and deduction rules",
+                  gov: true,
+                },
+                {
+                  label: "SSA contribution and benefit base",
+                  href: "https://www.ssa.gov/oact/cola/cbb.html",
+                  note: "Social Security wage base, which moves on its own schedule",
+                  gov: true,
+                },
+              ]}
+            />
+            <FinancialDisclaimer />
+
+            <h2 className="mt-10 text-xl font-semibold">Method</h2>
+            <p className="mt-2 text-slate-700">
+              Each threshold above the first bracket is derived from the cumulative tax figure
+              printed alongside it in the revenue procedure, then checked forward against the
+              next bracket. Effective rates are computed at build time from the published
+              brackets. Figures are transcribed from the revenue procedure named above and not
+              from secondary summaries. This is operational information, not tax advice — see
+              our{" "}
+              <Link href="/editorial-policy" className="underline">
+                editorial policy
+              </Link>
+              .
+            </p>
+          </article>
+        </div>
       </main>
     </>
   );

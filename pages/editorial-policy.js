@@ -197,6 +197,13 @@ export default function EditorialPolicy() {
           and no commercial relationship changes a result. The formula-level detail behind each tool is on the{" "}
           <a href="/methodology">methodology page</a>.
         </p>
+      
+        <p className="note trust-contact">
+          Questions about this page, or a privacy / data request? Email{" "}
+          <a href="mailto:hello@usmoneyhq.com">hello@usmoneyhq.com</a> — one address, a real
+          inbox, and a reply within 2 business days. Full details on the{" "}
+          <a href="/contact">contact page</a>.
+        </p>
       </main>
     </>
   );
